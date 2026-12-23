@@ -1,0 +1,6038 @@
+[
+  {
+    "SubmissionDate": "2026-03-31T08:42:09.117Z",
+    "starttime": "2026-03-31T16:25:08.983+08:00",
+    "endtime": "2026-03-31T16:42:09.311+08:00",
+    "deviceid": "collect:16XpRtH63jPyJjcT",
+    "change_ver": "",
+    "username": "Nurhamida I. Hundo",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "7d100280-32f7-4ce1-bb3d-d9c9180c0865",
+      "site_id": "0906608000",
+      "site_name": "Pangutaran, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906608000",
+      "municipality_label": "Pangutaran",
+      "details": "",
+      "auto_date": "2026-03-31",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "IBRAHIM A. APION",
+      "uploadedby": "NURHAMIDA I. HUNDO"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:0826e372-c914-4e6a-9292-54cde4ae5f59",
+      "instanceName": "Pangutaran, Sulu"
+    },
+    "KEY": "uuid:0826e372-c914-4e6a-9292-54cde4ae5f59",
+    "SubmitterID": "894",
+    "SubmitterName": "Nurhamida I. Hundo",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:16XpRtH63jPyJjcT",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:0826e372-c914-4e6a-9292-54cde4ae5f59",
+        "KEY": "uuid:0826e372-c914-4e6a-9292-54cde4ae5f59/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2026-03-31T02:40:15.421Z",
+    "starttime": "2026-03-31T10:35:19.440+08:00",
+    "endtime": "2026-03-31T10:40:13.916+08:00",
+    "deviceid": "collect:IVHa59FS7teMSrot",
+    "change_ver": "",
+    "username": "Almusaidi Anik Karay",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "2e5649b3-b80d-4088-a547-9488d66919de",
+      "site_id": "0906605000",
+      "site_name": "Maimbung, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906605000",
+      "municipality_label": "Maimbung",
+      "details": "",
+      "auto_date": "2026-03-31",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "7",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "7",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Almusaidi Karay",
+      "uploadedby": "Almusaidi Karay"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+      "instanceName": "Maimbung, Sulu"
+    },
+    "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+    "SubmitterID": "884",
+    "SubmitterName": "Almusaidi Anik Karay",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:IVHa59FS7teMSrot",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[5]"
+      },
+      {
+        "repeat_num": "6",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[6]"
+      },
+      {
+        "repeat_num": "7",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac",
+        "KEY": "uuid:c0720180-121b-4121-8367-b5408c4cc7ac/note_functional_anthrop/dscale[7]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2026-03-09T00:19:17.790Z",
+    "starttime": "2026-03-09T08:18:26.963+08:00",
+    "endtime": "2026-03-09T08:19:17.373+08:00",
+    "deviceid": "odk.ncp.org.ph:VyNQ2adDncAcReh0",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "11f6137c-e5ce-49da-ac99-fcdf8f78049b",
+      "site_id": "0704614000",
+      "site_name": "Mabinay, Negros Oriental",
+      "region": "0700000000",
+      "region_label": "Region VII (Central Visayas)",
+      "province": "0704600000",
+      "province_label": "Negros Oriental",
+      "municipality": "0704614000",
+      "municipality_label": "Mabinay",
+      "details": "",
+      "auto_date": "2026-03-09",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "2",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Japhet F. Musico",
+      "uploadedby": "Japhet F. Musico"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf",
+      "instanceName": "Mabinay, Negros Oriental"
+    },
+    "KEY": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf",
+    "SubmitterID": "608",
+    "SubmitterName": "Japhet",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf",
+        "KEY": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf",
+        "KEY": "uuid:d582ffd2-b6fa-4336-ba67-926722890faf/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2026-02-19T01:39:00.052Z",
+    "starttime": "2026-02-19T09:38:18.350+08:00",
+    "endtime": "2026-02-19T09:38:58.951+08:00",
+    "deviceid": "collect:0OWJzXwIiWTgJ8WS",
+    "change_ver": "",
+    "username": "Saddam G. Hadji Usop",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "3bba24be-7ff9-481a-a9b7-fc9f84452aa0",
+      "site_id": "1908817000",
+      "site_name": "Paglat, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908817000",
+      "municipality_label": "Paglat",
+      "details": "",
+      "auto_date": "2026-02-19",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Nora Ambalgan",
+      "uploadedby": "Saddam Hadji Usop"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:b1d9fe3a-a186-4a8c-b0ee-808400c5ead2",
+      "instanceName": "Paglat, Maguindanao del Sur"
+    },
+    "KEY": "uuid:b1d9fe3a-a186-4a8c-b0ee-808400c5ead2",
+    "SubmitterID": "1215",
+    "SubmitterName": "Saddam G. Hadji Usop",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:0OWJzXwIiWTgJ8WS",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:b1d9fe3a-a186-4a8c-b0ee-808400c5ead2",
+        "KEY": "uuid:b1d9fe3a-a186-4a8c-b0ee-808400c5ead2/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2026-02-07T15:55:43.605Z",
+    "starttime": "2026-02-07T23:54:45.053+08:00",
+    "endtime": "2026-02-07T23:55:43.266+08:00",
+    "deviceid": "odk.ncp.org.ph:xBOgfbmeacFbzoTz",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "ff6152d9-9fb3-493e-a2cf-2f9d5c4aca49",
+      "site_id": "0906602000",
+      "site_name": "Jolo (Capital), Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906602000",
+      "municipality_label": "Jolo (Capital)",
+      "details": "",
+      "auto_date": "2026-02-07",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Janet T. Bahjin, RN, MPA",
+      "uploadedby": "Ahmed Sierin A. Arabani, RN"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:3cf4f343-4579-41ee-8655-945b3796a110",
+      "instanceName": "Jolo (Capital), Sulu"
+    },
+    "KEY": "uuid:3cf4f343-4579-41ee-8655-945b3796a110",
+    "SubmitterID": "693",
+    "SubmitterName": "Ahmed Sierin Arabani",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2026-01-27T07:58:21.723Z",
+    "starttime": "2026-01-27T15:57:19.166+08:00",
+    "endtime": "2026-01-27T15:58:20.179+08:00",
+    "deviceid": "odk.ncp.org.ph:MPqQEY45oLQsho4J",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "ff6152d9-9fb3-493e-a2cf-2f9d5c4aca49",
+      "site_id": "0906602000",
+      "site_name": "Jolo (Capital), Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906602000",
+      "municipality_label": "Jolo (Capital)",
+      "details": "",
+      "auto_date": "2026-01-27",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Janet T. Bahjin, RN, MPA",
+      "uploadedby": "Ahmed Sierin Arabani, RN"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:a3ee7585-d1d8-4007-9202-811f8f056fa7",
+      "instanceName": "Jolo (Capital), Sulu"
+    },
+    "KEY": "uuid:a3ee7585-d1d8-4007-9202-811f8f056fa7",
+    "SubmitterID": "693",
+    "SubmitterName": "Ahmed Sierin Arabani",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2026-01-16T14:53:08.041Z",
+    "starttime": "2026-01-16T22:50:08.779+08:00",
+    "endtime": "2026-01-16T22:53:07.724+08:00",
+    "deviceid": "odk.ncp.org.ph:x8B4elKJGfGW9R2R",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "3fa47994-54d4-40f3-aedf-2d50a4a3fae2",
+      "site_id": "1908702000",
+      "site_name": "Buldon, Maguindanao del Norte",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908700000",
+      "province_label": "Maguindanao del Norte",
+      "municipality": "1908702000",
+      "municipality_label": "Buldon",
+      "details": "",
+      "auto_date": "2026-01-16",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "JIANEMA K. HADJI TAIB",
+      "uploadedby": "MOHAMMAD JASHRIE M. RONDA"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:473f16b8-debe-492a-8d60-2adbe1b5ad2e",
+      "instanceName": "Buldon, Maguindanao del Norte"
+    },
+    "KEY": "uuid:473f16b8-debe-492a-8d60-2adbe1b5ad2e",
+    "SubmitterID": "807",
+    "SubmitterName": "MOHAMMAD JASHRIE MALAWANI RONDA,",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2026-01-08T05:20:49.525Z",
+    "starttime": "2026-01-07T21:16:51.139-08:00",
+    "endtime": "2026-01-07T21:20:49.250-08:00",
+    "deviceid": "odk.ncp.org.ph:RbtyP17BCg5bHUyQ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "de635970-62cb-4cc3-9223-e285e42ff02b",
+      "site_id": "1908808000",
+      "site_name": "Datu Salibo, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908808000",
+      "municipality_label": "Datu Salibo",
+      "details": "",
+      "auto_date": "2026-01-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "SITTIE RASNAELE U. GUINOMLA",
+      "uploadedby": "MILA M. ULIDAN"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:a44f0323-5e10-4f1e-9166-e0d4fb645c43",
+      "instanceName": "Datu Salibo, Maguindanao del Sur"
+    },
+    "KEY": "uuid:a44f0323-5e10-4f1e-9166-e0d4fb645c43",
+    "SubmitterID": "847",
+    "SubmitterName": "MILA MUSTAPHA ULIDAN, RND",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-12-23T16:12:28.100Z",
+    "starttime": "2025-12-24T00:10:46.488+08:00",
+    "endtime": "2025-12-24T00:12:26.595+08:00",
+    "deviceid": "collect:3aevFykbo5OjXMFB",
+    "change_ver": "",
+    "username": "Sittie Ainah C. Guro",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a83e4383-1508-4af1-a1d7-75604790a10d",
+      "site_id": "1903616000",
+      "site_name": "Marantao, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903616000",
+      "municipality_label": "Marantao",
+      "details": "",
+      "auto_date": "2025-12-24",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "2",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Dr. Abdul Jabbar D. Ali, RN, CPC-FP",
+      "uploadedby": "Sittie Ainah C. Guro, RN"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee",
+      "instanceName": "Marantao, Lanao del Sur"
+    },
+    "KEY": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee",
+    "SubmitterID": "1285",
+    "SubmitterName": "Sittie Ainah C. Guro",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:3aevFykbo5OjXMFB",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee",
+        "KEY": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee",
+        "KEY": "uuid:336f0177-8c1d-4c64-8943-e7ef2189acee/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-12-15T01:12:39.920Z",
+    "starttime": "2025-12-15T09:11:30.646+08:00",
+    "endtime": "2025-12-15T09:12:39.181+08:00",
+    "deviceid": "collect:yaL73Y11MHcEnos7",
+    "change_ver": "",
+    "username": "ABUBAZAR MOHAMMAD KAGAYAN",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "1c6577c4-ac27-4615-8fc1-0192e6f58066",
+      "site_id": "0906601000",
+      "site_name": "Indanan, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906601000",
+      "municipality_label": "Indanan",
+      "details": "",
+      "auto_date": "2025-12-15",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "AIDA I. UNGA",
+      "uploadedby": "ABUBAZAR KAGAYAN"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:8bc033bb-315e-4001-b99e-4180d1be8194",
+      "instanceName": "Indanan, Sulu"
+    },
+    "KEY": "uuid:8bc033bb-315e-4001-b99e-4180d1be8194",
+    "SubmitterID": "876",
+    "SubmitterName": "ABUBAZAR MOHAMMAD KAGAYAN",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:yaL73Y11MHcEnos7",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:8bc033bb-315e-4001-b99e-4180d1be8194",
+        "KEY": "uuid:8bc033bb-315e-4001-b99e-4180d1be8194/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-12-12T02:45:05.893Z",
+    "starttime": "2025-12-12T10:40:26.423+08:00",
+    "endtime": "2025-12-12T10:45:04.811+08:00",
+    "deviceid": "odk.ncp.org.ph:uazfLD2u3SB4uek8",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "476e777a-69d8-4e3f-99c1-f6e06f16407b",
+      "site_id": "1908822000",
+      "site_name": "South Upi, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908822000",
+      "municipality_label": "South Upi",
+      "details": "",
+      "auto_date": "2025-12-12",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "11",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "JENNIE B. TENORIO",
+      "uploadedby": "LADY LEENE B. LEGASA"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+      "instanceName": "South Upi, Maguindanao del Sur"
+    },
+    "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+    "SubmitterID": "873",
+    "SubmitterName": "LADY LEENE BASILIO LEGASA",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[5]"
+      },
+      {
+        "repeat_num": "6",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[6]"
+      },
+      {
+        "repeat_num": "7",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[7]"
+      },
+      {
+        "repeat_num": "8",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[8]"
+      },
+      {
+        "repeat_num": "9",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[9]"
+      },
+      {
+        "repeat_num": "10",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[10]"
+      },
+      {
+        "repeat_num": "11",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4",
+        "KEY": "uuid:044c6f1e-f5e3-4284-a45f-dce9a157eef4/note_functional_anthrop/dscale[11]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-12-10T03:50:08.162Z",
+    "starttime": "2025-12-10T11:44:03.321+08:00",
+    "endtime": "2025-12-10T11:50:07.354+08:00",
+    "deviceid": "odk.ncp.org.ph:o9VDcHVRdWbVamBr",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "fb08d368-e7c5-4e10-990c-cbf4251d3683",
+      "site_id": "1908811000",
+      "site_name": "Gen. S. K. Pendatun, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908811000",
+      "municipality_label": "Gen. S. K. Pendatun",
+      "details": "",
+      "auto_date": "2025-12-10",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Dearyll Meriam A. Patiluna",
+      "uploadedby": "Hanadie K. Abdullah"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:2483ed64-d5f7-450f-a0fb-2509934c60c7",
+      "instanceName": "Gen. S. K. Pendatun, Maguindanao del Sur"
+    },
+    "KEY": "uuid:2483ed64-d5f7-450f-a0fb-2509934c60c7",
+    "SubmitterID": "850",
+    "SubmitterName": "Hanadie K. Abdullah",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-12-05T02:33:18.479Z",
+    "starttime": "2025-12-04T18:27:00.256-08:00",
+    "endtime": "2025-12-04T18:33:18.028-08:00",
+    "deviceid": "odk.ncp.org.ph:RbtyP17BCg5bHUyQ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "de635970-62cb-4cc3-9223-e285e42ff02b",
+      "site_id": "1908808000",
+      "site_name": "Datu Salibo, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908808000",
+      "municipality_label": "Datu Salibo",
+      "details": "",
+      "auto_date": "2025-12-03",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "NORODIN IBRAHIM",
+      "uploadedby": "MILA ULIDAN"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d",
+      "instanceName": "Datu Salibo, Maguindanao del Sur"
+    },
+    "KEY": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d",
+    "SubmitterID": "849",
+    "SubmitterName": "NORODIN ASAN IBRAHIM, MPA",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d",
+        "KEY": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d",
+        "KEY": "uuid:5bc8decf-97c3-4de1-bdff-915dd41b9c4d/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T12:02:56.764Z",
+    "starttime": "2025-11-18T20:01:42.890+08:00",
+    "endtime": "2025-11-18T20:02:53.379+08:00",
+    "deviceid": "odk.ncp.org.ph:idp0CjPAdjsARbmj",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "2c728498-025e-4486-90f8-c8b5ce5ee93a",
+      "site_id": "1903639000",
+      "site_name": "Kapatagan, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903639000",
+      "municipality_label": "Kapatagan",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Nurfaidah Tanog",
+      "uploadedby": "Johaliah ali"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:4faa0337-4467-4c32-bb0a-6c50c5387115",
+      "instanceName": "Kapatagan, Lanao del Sur"
+    },
+    "KEY": "uuid:4faa0337-4467-4c32-bb0a-6c50c5387115",
+    "SubmitterID": "788",
+    "SubmitterName": "Johaliah Ali",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-18T09:50:38.992Z",
+    "starttime": "2025-11-18T17:49:49.745+08:00",
+    "endtime": "2025-11-18T17:50:40.708+08:00",
+    "deviceid": "odk.ncp.org.ph:HhH1VubCRkPJJeBJ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "a8c37d63-cc42-4b4d-a96f-524e2f5c2854",
+      "site_id": "0405605000",
+      "site_name": "Buenavista, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405605000",
+      "municipality_label": "Buenavista",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Sheryll",
+      "uploadedby": "Jeilyn"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:d7ff31ed-3777-4bf7-833f-f7181e2566bf",
+      "instanceName": "Buenavista, Quezon"
+    },
+    "KEY": "uuid:d7ff31ed-3777-4bf7-833f-f7181e2566bf",
+    "SubmitterID": "1403",
+    "SubmitterName": "Christian Lawrence Reyes",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:d7ff31ed-3777-4bf7-833f-f7181e2566bf",
+        "KEY": "uuid:d7ff31ed-3777-4bf7-833f-f7181e2566bf/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T07:00:15.969Z",
+    "starttime": "2025-11-18T14:58:25.330+08:00",
+    "endtime": "2025-11-18T15:00:18.256+08:00",
+    "deviceid": "odk.ncp.org.ph:HhH1VubCRkPJJeBJ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "a8c37d63-cc42-4b4d-a96f-524e2f5c2854",
+      "site_id": "0405605000",
+      "site_name": "Buenavista, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405605000",
+      "municipality_label": "Buenavista",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "2",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Sheryll",
+      "uploadedby": "jeilyn"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e",
+      "instanceName": "Buenavista, Quezon"
+    },
+    "KEY": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e",
+    "SubmitterID": "1403",
+    "SubmitterName": "Christian Lawrence Reyes",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e",
+        "KEY": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e",
+        "KEY": "uuid:8efd76a6-bc74-4321-a1ef-932a35a4008e/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T06:58:22.697Z",
+    "starttime": "2025-11-18T14:56:24.604+08:00",
+    "endtime": "2025-11-18T14:58:25.026+08:00",
+    "deviceid": "odk.ncp.org.ph:HhH1VubCRkPJJeBJ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a8c37d63-cc42-4b4d-a96f-524e2f5c2854",
+      "site_id": "0405605000",
+      "site_name": "Buenavista, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405605000",
+      "municipality_label": "Buenavista",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Sheryll V. Oliveros",
+      "uploadedby": "jeilyn J. Pasta"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe",
+      "instanceName": "Buenavista, Quezon"
+    },
+    "KEY": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe",
+    "SubmitterID": "1403",
+    "SubmitterName": "Christian Lawrence Reyes",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe",
+        "KEY": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe",
+        "KEY": "uuid:e77f2c3e-7355-4fcb-9152-9c435d27f0fe/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T06:56:21.957Z",
+    "starttime": "2025-11-18T14:43:22.388+08:00",
+    "endtime": "2025-11-18T14:56:24.194+08:00",
+    "deviceid": "odk.ncp.org.ph:HhH1VubCRkPJJeBJ",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "a8c37d63-cc42-4b4d-a96f-524e2f5c2854",
+      "site_id": "0405605000",
+      "site_name": "Buenavista, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405605000",
+      "municipality_label": "Buenavista",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Sheryll V. Oliveros",
+      "uploadedby": "Jeilyn J. Pasta"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9",
+      "instanceName": "Buenavista, Quezon"
+    },
+    "KEY": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9",
+    "SubmitterID": "1403",
+    "SubmitterName": "Christian Lawrence Reyes",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9",
+        "KEY": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9",
+        "KEY": "uuid:36a6f551-7980-436f-9cad-384d5d9409b9/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T06:54:15.379Z",
+    "starttime": "2025-11-18T14:41:47.241+08:00",
+    "endtime": "2025-11-18T14:53:47.286+08:00",
+    "deviceid": "odk.ncp.org.ph:DSHsPexOhyFmP8W5",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "8dfcc36a-937a-44ce-a287-e550b17b108f",
+      "site_id": "0405634000",
+      "site_name": "Pitogo, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405634000",
+      "municipality_label": "Pitogo",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "5",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "5",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Michelle M. Trafaga",
+      "uploadedby": "Shenie Mae O. Rafa"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+      "instanceName": "Pitogo, Quezon"
+    },
+    "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+    "SubmitterID": "1401",
+    "SubmitterName": "Maria Glynda H. Lao",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+        "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+        "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+        "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+        "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f",
+        "KEY": "uuid:ffe4c9b7-7486-4ec2-911f-08e1529e298f/note_functional_anthrop/dscale[5]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-18T06:53:25.680Z",
+    "starttime": "2025-11-18T14:45:09.706+08:00",
+    "endtime": "2025-11-18T14:53:33.145+08:00",
+    "deviceid": "odk.ncp.org.ph:EQjAtAQ46vQFDUzM",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "ac0ce4d5-dbe7-4325-8cfe-b1e76dd6dcdf",
+      "site_id": "0405610000",
+      "site_name": "Catanauan, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405610000",
+      "municipality_label": "Catanauan",
+      "details": "",
+      "auto_date": "2025-11-18",
+      "year": "2023"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "5",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Liziel A. Lamanilao",
+      "uploadedby": "Jaype E. Amparo"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+      "instanceName": "Catanauan, Quezon"
+    },
+    "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+    "SubmitterID": "1397",
+    "SubmitterName": "Icelle B. Comiso",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+        "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+        "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+        "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+        "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e",
+        "KEY": "uuid:bbf97495-54fb-4eb3-a95d-c07db960351e/note_functional_anthrop/dscale[5]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-17T09:00:17.224Z",
+    "starttime": "2025-11-17T16:57:54.351+08:00",
+    "endtime": "2025-11-17T17:00:19.896+08:00",
+    "deviceid": "odk.ncp.org.ph:cfRrf6GmQ1sdf1xV",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "e230869b-fad8-4e73-83fa-e5b1b8241a97",
+      "site_id": "0405633000",
+      "site_name": "Perez, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405633000",
+      "municipality_label": "Perez",
+      "details": "",
+      "auto_date": "2025-11-17",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Elsa C. Dufourt",
+      "uploadedby": "Madiell G. Binabay"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:ac46fb4b-d2f8-4fe0-b9ed-37a7e8fe510e",
+      "instanceName": "Perez, Quezon"
+    },
+    "KEY": "uuid:ac46fb4b-d2f8-4fe0-b9ed-37a7e8fe510e",
+    "SubmitterID": "1394",
+    "SubmitterName": "Elsa Cruz Dufourt",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-17T08:57:51.331Z",
+    "starttime": "2025-11-17T16:56:35.318+08:00",
+    "endtime": "2025-11-17T16:57:53.982+08:00",
+    "deviceid": "odk.ncp.org.ph:cfRrf6GmQ1sdf1xV",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "e230869b-fad8-4e73-83fa-e5b1b8241a97",
+      "site_id": "0405633000",
+      "site_name": "Perez, Quezon",
+      "region": "0400000000",
+      "region_label": "Region IV-A (CALABARZON)",
+      "province": "0405600000",
+      "province_label": "Quezon",
+      "municipality": "0405633000",
+      "municipality_label": "Perez",
+      "details": "",
+      "auto_date": "2025-11-17",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Elsa C. Dufourt",
+      "uploadedby": "Madiell G. Binabay"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:9202b325-1359-4d81-a173-51c080f73f90",
+      "instanceName": "Perez, Quezon"
+    },
+    "KEY": "uuid:9202b325-1359-4d81-a173-51c080f73f90",
+    "SubmitterID": "1394",
+    "SubmitterName": "Elsa Cruz Dufourt",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-17T07:22:04.296Z",
+    "starttime": "2025-11-17T15:26:14.618+07:00",
+    "endtime": "2025-11-17T15:27:53.050+07:00",
+    "deviceid": "odk.ncp.org.ph:bap7Q3Q3aqHDdYSS",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "084b176a-4846-4fee-9d44-7eb3d9fd692b",
+      "site_id": "1606802000",
+      "site_name": "Bayabas, Surigao del Sur",
+      "region": "1600000000",
+      "region_label": "Region XIII (Caraga)",
+      "province": "1606800000",
+      "province_label": "Surigao del Sur",
+      "municipality": "1606802000",
+      "municipality_label": "Bayabas",
+      "details": "",
+      "auto_date": "2025-11-17",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "CARMELYN L. MADRONO, MD",
+      "uploadedby": "GELONA D. LOPEZ, RM"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:a68a4b46-6015-413b-bc25-169c4d0b2472",
+      "instanceName": "Bayabas, Surigao del Sur"
+    },
+    "KEY": "uuid:a68a4b46-6015-413b-bc25-169c4d0b2472",
+    "SubmitterID": "1356",
+    "SubmitterName": "Arlyn M. Berganti\u00f1os, RN",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:a68a4b46-6015-413b-bc25-169c4d0b2472",
+        "KEY": "uuid:a68a4b46-6015-413b-bc25-169c4d0b2472/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-14T01:54:11.377Z",
+    "starttime": "2025-11-14T09:52:04.760+08:00",
+    "endtime": "2025-11-14T09:54:11.576+08:00",
+    "deviceid": "odk.ncp.org.ph:8zcm4qhmI1rpAGQW",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "36c4dfc4-a081-4bab-8290-562563e8dfb6",
+      "site_id": "1606813000",
+      "site_name": "Madrid, Surigao del Sur",
+      "region": "1600000000",
+      "region_label": "Region XIII (Caraga)",
+      "province": "1606800000",
+      "province_label": "Surigao del Sur",
+      "municipality": "1606813000",
+      "municipality_label": "Madrid",
+      "details": "",
+      "auto_date": "2025-11-14",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "EVAN M. JAPSON",
+      "uploadedby": "JOLLY B. ENGUITO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:3808fe1f-2067-4189-9510-8ed6a212f82c",
+      "instanceName": "Madrid, Surigao del Sur"
+    },
+    "KEY": "uuid:3808fe1f-2067-4189-9510-8ed6a212f82c",
+    "SubmitterID": "1372",
+    "SubmitterName": "Lea P. Tuldanes, RN",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "0",
+          "dscale_score4": "0",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:3808fe1f-2067-4189-9510-8ed6a212f82c",
+        "KEY": "uuid:3808fe1f-2067-4189-9510-8ed6a212f82c/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-14T01:39:15.650Z",
+    "starttime": "2025-11-14T09:38:19.069+08:00",
+    "endtime": "2025-11-14T09:39:15.914+08:00",
+    "deviceid": "odk.ncp.org.ph:8zcm4qhmI1rpAGQW",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "36c4dfc4-a081-4bab-8290-562563e8dfb6",
+      "site_id": "1606813000",
+      "site_name": "Madrid, Surigao del Sur",
+      "region": "1600000000",
+      "region_label": "Region XIII (Caraga)",
+      "province": "1606800000",
+      "province_label": "Surigao del Sur",
+      "municipality": "1606813000",
+      "municipality_label": "Madrid",
+      "details": "",
+      "auto_date": "2025-11-14",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "EVAN M. JAPSON",
+      "uploadedby": "JOLLY B. ENGUITO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:704a25ea-3527-41e9-9aaa-cf9ba64b0c90",
+      "instanceName": "Madrid, Surigao del Sur"
+    },
+    "KEY": "uuid:704a25ea-3527-41e9-9aaa-cf9ba64b0c90",
+    "SubmitterID": "1372",
+    "SubmitterName": "Lea P. Tuldanes, RN",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-13T06:12:01.208Z",
+    "starttime": "2025-11-13T14:11:10.053+08:00",
+    "endtime": "2025-11-13T14:12:01.001+08:00",
+    "deviceid": "odk.ncp.org.ph:4LoB80Ejo4LWfltE",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "1c0cb68d-0c1d-4d59-91b5-9f8979400b6d",
+      "site_id": "1606812000",
+      "site_name": "Lingig, Surigao del Sur",
+      "region": "1600000000",
+      "region_label": "Region XIII (Caraga)",
+      "province": "1606800000",
+      "province_label": "Surigao del Sur",
+      "municipality": "1606812000",
+      "municipality_label": "Lingig",
+      "details": "",
+      "auto_date": "2025-11-13",
+      "year": "2025"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "cedrick perez",
+      "uploadedby": "jennifer anne indoyon"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:f4608cdf-d241-48f6-aab5-de250b214bff",
+      "instanceName": "Lingig, Surigao del Sur"
+    },
+    "KEY": "uuid:f4608cdf-d241-48f6-aab5-de250b214bff",
+    "SubmitterID": "1368",
+    "SubmitterName": "Jennifer Ann I. Indoyon, RN",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:f4608cdf-d241-48f6-aab5-de250b214bff",
+        "KEY": "uuid:f4608cdf-d241-48f6-aab5-de250b214bff/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-13T06:10:51.479Z",
+    "starttime": "2025-11-13T14:10:04.079+08:00",
+    "endtime": "2025-11-13T14:10:53.951+08:00",
+    "deviceid": "odk.ncp.org.ph:OzXAy3uQTpdPN54J",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "36c4dfc4-a081-4bab-8290-562563e8dfb6",
+      "site_id": "1606813000",
+      "site_name": "Madrid, Surigao del Sur",
+      "region": "1600000000",
+      "region_label": "Region XIII (Caraga)",
+      "province": "1606800000",
+      "province_label": "Surigao del Sur",
+      "municipality": "1606813000",
+      "municipality_label": "Madrid",
+      "details": "",
+      "auto_date": "2025-11-13",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "evan japson",
+      "uploadedby": "ray"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:f014c91f-85f4-4a88-808f-547247303c4b",
+      "instanceName": "Madrid, Surigao del Sur"
+    },
+    "KEY": "uuid:f014c91f-85f4-4a88-808f-547247303c4b",
+    "SubmitterID": "1373",
+    "SubmitterName": "Evan M. Japson, DMD",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-06T04:28:53.898Z",
+    "starttime": "2025-11-06T11:59:10.408+08:00",
+    "endtime": "2025-11-06T12:28:53.070+08:00",
+    "deviceid": "collect:yTcPxti81BgLnwAx",
+    "change_ver": "",
+    "username": "Junaida Balayman Esmael",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "24949efc-7f88-401f-947f-9217b0594153",
+      "site_id": "1908801000",
+      "site_name": "Ampatuan, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908801000",
+      "municipality_label": "Ampatuan",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Norinia B. Ampatuan",
+      "uploadedby": "Junaida B. Esmael"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:8474dd97-0de7-4935-be93-8a803e1de6e6",
+      "instanceName": "Ampatuan, Maguindanao del Sur"
+    },
+    "KEY": "uuid:8474dd97-0de7-4935-be93-8a803e1de6e6",
+    "SubmitterID": "1174",
+    "SubmitterName": "Junaida Balayman Esmael",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:yTcPxti81BgLnwAx",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:8474dd97-0de7-4935-be93-8a803e1de6e6",
+        "KEY": "uuid:8474dd97-0de7-4935-be93-8a803e1de6e6/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T04:20:38.886Z",
+    "starttime": "2025-11-06T12:13:20.139+08:00",
+    "endtime": "2025-11-06T12:20:38.963+08:00",
+    "deviceid": "odk.ncp.org.ph:edV92wDiKNvuxNTg",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "81411072-e3cb-449e-96d8-2aef023079ee",
+      "site_id": "1908701000",
+      "site_name": "Barira, Maguindanao del Norte",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908700000",
+      "province_label": "Maguindanao del Norte",
+      "municipality": "1908701000",
+      "municipality_label": "Barira",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "5",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Bai Salma L. Taug",
+      "uploadedby": "Rahima A. Macabanding"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+      "instanceName": "Barira, Maguindanao del Norte"
+    },
+    "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+    "SubmitterID": "804",
+    "SubmitterName": "Saudia Abas Ali",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+        "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+        "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+        "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+        "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc",
+        "KEY": "uuid:c866371c-3c9d-48b6-b546-b16f921b6bcc/note_functional_anthrop/dscale[5]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T04:11:40.708Z",
+    "starttime": "2025-11-06T12:05:19.108+08:00",
+    "endtime": "2025-11-06T12:11:41.023+08:00",
+    "deviceid": "odk.ncp.org.ph:9POeFLWLQOkKhbnB",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "840cd26a-4f0f-40bd-af18-c4e046df5f50",
+      "site_id": "1908704000",
+      "site_name": "Datu Blah T. Sinsuat, Maguindanao del Norte",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908700000",
+      "province_label": "Maguindanao del Norte",
+      "municipality": "1908704000",
+      "municipality_label": "Datu Blah T. Sinsuat",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Baislaniya M. Kabamblan",
+      "uploadedby": "Mohajerin Nur A. Kari"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:68dd3677-6b81-4f27-b3b4-bf561786c91f",
+      "instanceName": "Datu Blah T. Sinsuat, Maguindanao del Norte"
+    },
+    "KEY": "uuid:68dd3677-6b81-4f27-b3b4-bf561786c91f",
+    "SubmitterID": "812",
+    "SubmitterName": "Baislaniya Mustapha Kabamblan, MPA",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-06T03:10:22.290Z",
+    "starttime": "2025-11-06T10:42:07.555+08:00",
+    "endtime": "2025-11-06T11:10:17.521+08:00",
+    "deviceid": "collect:4Zv9CfptKB0t5UhQ",
+    "change_ver": "",
+    "username": "Aliyamier Muwin Nur",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "36a690ab-b061-48a4-91b0-5b291cbdc406",
+      "site_id": "1908804000",
+      "site_name": "Datu Anggal Midtimbang, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908804000",
+      "municipality_label": "Datu Anggal Midtimbang",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "7",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Mona Rissa M. Yasin, RN",
+      "uploadedby": "Sujahani L. Amander,RN"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+      "instanceName": "Datu Anggal Midtimbang, Maguindanao del Sur"
+    },
+    "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+    "SubmitterID": "1183",
+    "SubmitterName": "Aliyamier Muwin Nur",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:4Zv9CfptKB0t5UhQ",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[5]"
+      },
+      {
+        "repeat_num": "6",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[6]"
+      },
+      {
+        "repeat_num": "7",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860",
+        "KEY": "uuid:1ccf3466-1a7c-47fa-953f-6706427f6860/note_functional_anthrop/dscale[7]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T03:03:09.886Z",
+    "starttime": "2025-11-06T10:49:47.048+08:00",
+    "endtime": "2025-11-06T11:03:08.445+08:00",
+    "deviceid": "collect:RdYqgpOcnnSJtGBq",
+    "change_ver": "",
+    "username": "Jianema  Karim  Hadji Taib ,",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "3fa47994-54d4-40f3-aedf-2d50a4a3fae2",
+      "site_id": "1908702000",
+      "site_name": "Buldon, Maguindanao del Norte",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908700000",
+      "province_label": "Maguindanao del Norte",
+      "municipality": "1908702000",
+      "municipality_label": "Buldon",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Jianema K. Hadji Taib",
+      "uploadedby": "Jianema K. Hadji Taib"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3",
+      "instanceName": "Buldon, Maguindanao del Norte"
+    },
+    "KEY": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3",
+    "SubmitterID": "1254",
+    "SubmitterName": "Jianema  Karim  Hadji Taib , (2)",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:RdYqgpOcnnSJtGBq",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3",
+        "KEY": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3",
+        "KEY": "uuid:84f2ebf5-17c4-434e-b50d-9cdafb5c79e3/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T02:09:04.085Z",
+    "starttime": "2025-11-06T10:05:01.910+08:00",
+    "endtime": "2025-11-06T10:09:02.775+08:00",
+    "deviceid": "odk.ncp.org.ph:LxeEg79kgk0nzYkW",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "476e777a-69d8-4e3f-99c1-f6e06f16407b",
+      "site_id": "1908822000",
+      "site_name": "South Upi, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908822000",
+      "municipality_label": "South Upi",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "JENNIE B. TENORIO",
+      "uploadedby": "LADY LEENE B. LEGASA"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7",
+      "instanceName": "South Upi, Maguindanao del Sur"
+    },
+    "KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7",
+    "SubmitterID": "870",
+    "SubmitterName": "Jennie Benito Tenorio,",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "0",
+          "dscale_score3": "0",
+          "dscale_d": "0",
+          "dscale_score4": "0",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "3",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7",
+        "KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7",
+        "KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7",
+        "KEY": "uuid:2e548d0c-29cd-438f-b0d5-9d0857660ce7/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T01:25:55.590Z",
+    "starttime": "2025-11-06T09:18:35.739+08:00",
+    "endtime": "2025-11-06T09:25:55.388+08:00",
+    "deviceid": "odk.ncp.org.ph:pJrZLBmIIU5ZjQDP",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "0f342f08-280f-4076-a57e-090295f4c1e8",
+      "site_id": "1908709000",
+      "site_name": "Parang, Maguindanao del Norte",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908700000",
+      "province_label": "Maguindanao del Norte",
+      "municipality": "1908709000",
+      "municipality_label": "Parang",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "5",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Dr Abdulrahman T, Biruar",
+      "uploadedby": "Liezette Marie B. Baya"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+      "instanceName": "Parang, Maguindanao del Norte"
+    },
+    "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+    "SubmitterID": "823",
+    "SubmitterName": "RENNET JOY A. PACULTAD",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+        "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+        "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+        "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+        "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332",
+        "KEY": "uuid:1f7e2992-56aa-456c-9eb6-c32bf011d332/note_functional_anthrop/dscale[5]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T01:10:17.470Z",
+    "starttime": "2025-11-06T09:08:31.982+08:00",
+    "endtime": "2025-11-06T09:10:15.482+08:00",
+    "deviceid": "collect:ZO1QXRVBX50yPvEC",
+    "change_ver": "",
+    "username": "Gina C. Villasista",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "14678b16-e782-4353-bffa-9f6956bebfeb",
+      "site_id": "1903637000",
+      "site_name": "Bumbaran (Amai Manabilang), Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903637000",
+      "municipality_label": "Bumbaran (Amai Manabilang)",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "calico M. Hadji Ali,MD",
+      "uploadedby": "Gina C. Villasista,RM"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:f5fa673b-2d00-4558-be6a-fc121ab81117",
+      "instanceName": "Bumbaran (Amai Manabilang), Lanao del Sur"
+    },
+    "KEY": "uuid:f5fa673b-2d00-4558-be6a-fc121ab81117",
+    "SubmitterID": "1320",
+    "SubmitterName": "Gina C. Villasista",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:ZO1QXRVBX50yPvEC",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:f5fa673b-2d00-4558-be6a-fc121ab81117",
+        "KEY": "uuid:f5fa673b-2d00-4558-be6a-fc121ab81117/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T00:33:27.119Z",
+    "starttime": "2025-11-06T08:30:56.184+08:00",
+    "endtime": "2025-11-06T08:33:27.334+08:00",
+    "deviceid": "odk.ncp.org.ph:mgdlTzRzsI8lM4pB",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "9b9a1519-b766-470a-99ae-f97ebf7c7bdc",
+      "site_id": "1903603000",
+      "site_name": "Balindong (Watu), Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903603000",
+      "municipality_label": "Balindong (Watu)",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "3",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "AIDA M. ABATON, M.D",
+      "uploadedby": "BAE FARHANI A. MOLIA, RN"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8",
+      "instanceName": "Balindong (Watu), Lanao del Sur"
+    },
+    "KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8",
+    "SubmitterID": "738",
+    "SubmitterName": "Bae Farhani A. Molia",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8",
+        "KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8",
+        "KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8",
+        "KEY": "uuid:369fc7a7-c35f-47df-a4d0-d611f644d9f8/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-06T00:14:59.213Z",
+    "starttime": "2025-11-05T16:39:30.464+08:00",
+    "endtime": "2025-11-06T08:14:58.411+08:00",
+    "deviceid": "collect:y38tCei79X1BegCP",
+    "change_ver": "",
+    "username": "Jehan Nadja C. Pangcatan",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "6e012138-aa79-43d2-a694-3da9476950ec",
+      "site_id": "1903615000",
+      "site_name": "Malabang, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903615000",
+      "municipality_label": "Malabang",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "AYAH S. MOHAMAD",
+      "uploadedby": "SHAINA O. BALINDONG"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:26d7fd34-28f5-484c-8712-b35d648567e3",
+      "instanceName": "Malabang, Lanao del Sur"
+    },
+    "KEY": "uuid:26d7fd34-28f5-484c-8712-b35d648567e3",
+    "SubmitterID": "1280",
+    "SubmitterName": "Jehan Nadja C. Pangcatan",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:y38tCei79X1BegCP",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:26d7fd34-28f5-484c-8712-b35d648567e3",
+        "KEY": "uuid:26d7fd34-28f5-484c-8712-b35d648567e3/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T23:41:13.891Z",
+    "starttime": "2025-11-06T07:40:24.186+08:00",
+    "endtime": "2025-11-06T07:41:13.454+08:00",
+    "deviceid": "odk.ncp.org.ph:BRMcrHRaZ4tvOBfl",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "d9e0a1fb-e027-400d-a309-c5b67c5fb054",
+      "site_id": "1903632000",
+      "site_name": "Calanogas, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903632000",
+      "municipality_label": "Calanogas",
+      "details": "",
+      "auto_date": "2025-11-06",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Dr. Dalal E. H. Nasif",
+      "uploadedby": "Jamilah A. Pendaton"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:51fdd228-5a2c-4b42-86a0-c48a7c2a9d9d",
+      "instanceName": "Calanogas, Lanao del Sur"
+    },
+    "KEY": "uuid:51fdd228-5a2c-4b42-86a0-c48a7c2a9d9d",
+    "SubmitterID": "778",
+    "SubmitterName": "Jamilah Arab Pendaton",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-05T09:20:57.634Z",
+    "starttime": "2025-11-05T17:17:01.061+04:00",
+    "endtime": "2025-11-05T17:18:58.275+04:00",
+    "deviceid": "odk.ncp.org.ph:ttD1nmSTwYxs1vtl",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "b0329c2a-a262-46ed-99b4-29bd14120ac1",
+      "site_id": "1903617000",
+      "site_name": "Marawi City (Capital), Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903617000",
+      "municipality_label": "Marawi City (Capital)",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "ali dalidig",
+      "uploadedby": "soraida sybil"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:22b65d11-9fd0-4185-8683-3b379c91bb7c",
+      "instanceName": "Marawi City (Capital), Lanao del Sur"
+    },
+    "KEY": "uuid:22b65d11-9fd0-4185-8683-3b379c91bb7c",
+    "SubmitterID": "749",
+    "SubmitterName": "Soraida M. Sybil",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:22b65d11-9fd0-4185-8683-3b379c91bb7c",
+        "KEY": "uuid:22b65d11-9fd0-4185-8683-3b379c91bb7c/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T08:22:45.517Z",
+    "starttime": "2025-11-05T16:16:49.036+08:00",
+    "endtime": "2025-11-05T16:22:44.277+08:00",
+    "deviceid": "odk.ncp.org.ph:bRFHiY0xrG4w1Ng9",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "7349aa10-9968-4346-8af8-c1b331b80845",
+      "site_id": "1903626000",
+      "site_name": "Tamparan, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903626000",
+      "municipality_label": "Tamparan",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "DR. TAHEEMA NAJMUS SAHAR T. TABAO",
+      "uploadedby": "NADJIRAH S. MACUNTE"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:502b8317-1729-41cf-a0f0-0c10ee387401",
+      "instanceName": "Tamparan, Lanao del Sur"
+    },
+    "KEY": "uuid:502b8317-1729-41cf-a0f0-0c10ee387401",
+    "SubmitterID": "767",
+    "SubmitterName": "Nadjirah S. Macunte",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:502b8317-1729-41cf-a0f0-0c10ee387401",
+        "KEY": "uuid:502b8317-1729-41cf-a0f0-0c10ee387401/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T08:01:07.395Z",
+    "starttime": "2025-11-05T16:00:24.964+08:00",
+    "endtime": "2025-11-05T16:01:07.176+08:00",
+    "deviceid": "odk.ncp.org.ph:yXIaWaX0b0jx6Vkd",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "ec93c935-fa75-44be-ae1c-f8f8585f9126",
+      "site_id": "1903624000",
+      "site_name": "Ditsaan-Ramain, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903624000",
+      "municipality_label": "Ditsaan-Ramain",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "AZISA LABUNUD",
+      "uploadedby": "NOR-JANISAH PUNDAODAYA"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:0c49214f-e992-4a3f-a3d4-abe5d92c2217",
+      "instanceName": "Ditsaan-Ramain, Lanao del Sur"
+    },
+    "KEY": "uuid:0c49214f-e992-4a3f-a3d4-abe5d92c2217",
+    "SubmitterID": "761",
+    "SubmitterName": "Azisa B. Labunud",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-05T07:46:04.876Z",
+    "starttime": "2025-11-05T15:44:20.865+08:00",
+    "endtime": "2025-11-05T15:46:04.948+08:00",
+    "deviceid": "odk.ncp.org.ph:NlSINXns6G9PpQj7",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a2a47dea-a1e6-4bde-9452-0bcc64d44589",
+      "site_id": "1903627000",
+      "site_name": "Taraka, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903627000",
+      "municipality_label": "Taraka",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "sittie inshirah macaronsing",
+      "uploadedby": "yasrimah yasser"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c",
+      "instanceName": "Taraka, Lanao del Sur"
+    },
+    "KEY": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c",
+    "SubmitterID": "772",
+    "SubmitterName": "Sittie Inshirah Macaronsing",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c",
+        "KEY": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c",
+        "KEY": "uuid:bdf8f294-d36a-4dc6-a20a-21720860977c/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T07:40:53.383Z",
+    "starttime": "2025-11-05T15:05:10.170+08:00",
+    "endtime": "2025-11-05T15:40:53.118+08:00",
+    "deviceid": "odk.ncp.org.ph:gCtr569urjIuex9Y",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "2c728498-025e-4486-90f8-c8b5ce5ee93a",
+      "site_id": "1903639000",
+      "site_name": "Kapatagan, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903639000",
+      "municipality_label": "Kapatagan",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "DR. NURFAIDAH TANOG",
+      "uploadedby": "JOHALIAH ALI"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:31a6c3fe-dc6d-4b4f-b348-0a074279813e",
+      "instanceName": "Kapatagan, Lanao del Sur"
+    },
+    "KEY": "uuid:31a6c3fe-dc6d-4b4f-b348-0a074279813e",
+    "SubmitterID": "788",
+    "SubmitterName": "Johaliah Ali",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-11-05T07:25:07.536Z",
+    "starttime": "2025-11-05T15:22:10.715+08:00",
+    "endtime": "2025-11-05T15:25:07.173+08:00",
+    "deviceid": "odk.ncp.org.ph:z8QiclQvfM1BzWPh",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "7d998854-9d08-4c57-89b7-5ce63e47ffe6",
+      "site_id": "1903630000",
+      "site_name": "Wao, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903630000",
+      "municipality_label": "Wao",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Dr. Leo Johncel P. Sancebutche",
+      "uploadedby": "Mark Anthony P. Flores"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819",
+      "instanceName": "Wao, Lanao del Sur"
+    },
+    "KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819",
+    "SubmitterID": "775",
+    "SubmitterName": "Mark Anthony P. Flores",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819",
+        "KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819",
+        "KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819",
+        "KEY": "uuid:e44ab2cd-534e-47a3-bea0-1da4a398a819/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T07:21:03.976Z",
+    "starttime": "2025-11-05T15:17:32.224+08:00",
+    "endtime": "2025-11-05T15:21:02.660+08:00",
+    "deviceid": "odk.ncp.org.ph:RcDs0ce7xZ4UYxek",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "2708994e-332b-4734-9a81-a9ac2431029d",
+      "site_id": "1903625000",
+      "site_name": "Saguiaran, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903625000",
+      "municipality_label": "Saguiaran",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Shalman Satar",
+      "uploadedby": "Shalman Satar"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc",
+      "instanceName": "Saguiaran, Lanao del Sur"
+    },
+    "KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc",
+    "SubmitterID": "762",
+    "SubmitterName": "Dr. Shalman Satar",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "4",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc",
+        "KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc",
+        "KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc",
+        "KEY": "uuid:6e530097-4ef4-4304-960a-d9afaf65a9bc/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T06:46:47.726Z",
+    "starttime": "2025-11-05T14:44:13.396+08:00",
+    "endtime": "2025-11-05T14:46:55.828+08:00",
+    "deviceid": "odk.ncp.org.ph:EkH4WDDXeYfRDOSL",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "e6b1a818-1d15-43bd-8bf1-0c5055f499bd",
+      "site_id": "1903623000",
+      "site_name": "Pualas, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903623000",
+      "municipality_label": "Pualas",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "2",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "namera h. solaiman",
+      "uploadedby": "namera h. solaiman"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:813d1805-1665-42c8-8268-2308c4fd8902",
+      "instanceName": "Pualas, Lanao del Sur"
+    },
+    "KEY": "uuid:813d1805-1665-42c8-8268-2308c4fd8902",
+    "SubmitterID": "757",
+    "SubmitterName": "Namera H. Solaiman",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:813d1805-1665-42c8-8268-2308c4fd8902",
+        "KEY": "uuid:813d1805-1665-42c8-8268-2308c4fd8902/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:813d1805-1665-42c8-8268-2308c4fd8902",
+        "KEY": "uuid:813d1805-1665-42c8-8268-2308c4fd8902/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T06:06:09.108Z",
+    "starttime": "2025-11-05T14:03:24.808+08:00",
+    "endtime": "2025-11-05T14:05:27.586+08:00",
+    "deviceid": "collect:JA7nhNFmQgrfemGt",
+    "change_ver": "",
+    "username": "Madelyn Ibno, Sahibbul",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "8b1854e7-f337-47fb-bb42-666d908f71ed",
+      "site_id": "0906609000",
+      "site_name": "Parang, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906609000",
+      "municipality_label": "Parang",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "YASMIN A. ABDURAJAN, MD, MPH, MHA",
+      "uploadedby": "MADELYN I. SAHIBBUL, RN"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:db06745d-100a-4da2-a190-9e1da007aeb0",
+      "instanceName": "Parang, Sulu"
+    },
+    "KEY": "uuid:db06745d-100a-4da2-a190-9e1da007aeb0",
+    "SubmitterID": "896",
+    "SubmitterName": "Madelyn Ibno, Sahibbul",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:JA7nhNFmQgrfemGt",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:db06745d-100a-4da2-a190-9e1da007aeb0",
+        "KEY": "uuid:db06745d-100a-4da2-a190-9e1da007aeb0/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T03:36:09.152Z",
+    "starttime": "2025-11-04T14:59:40.779+08:00",
+    "endtime": "2025-11-05T11:36:07.964+08:00",
+    "deviceid": "collect:16XpRtH63jPyJjcT",
+    "change_ver": "",
+    "username": "Nurhamida I. Hundo",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "7d100280-32f7-4ce1-bb3d-d9c9180c0865",
+      "site_id": "0906608000",
+      "site_name": "Pangutaran, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906608000",
+      "municipality_label": "Pangutaran",
+      "details": "",
+      "auto_date": "2025-11-04",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "4",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "NURHAMIDA I. HUNDO",
+      "uploadedby": "NURHAMIDA I. HUNDO"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+      "instanceName": "Pangutaran, Sulu"
+    },
+    "KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+    "SubmitterID": "894",
+    "SubmitterName": "Nurhamida I. Hundo",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:16XpRtH63jPyJjcT",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+        "KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+        "KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+        "KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34",
+        "KEY": "uuid:79b19cee-a855-4e84-a96c-0d14ed70ee34/note_functional_anthrop/dscale[4]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T01:52:17.038Z",
+    "starttime": "2025-11-05T08:45:41.382+08:00",
+    "endtime": "2025-11-05T09:52:15.958+08:00",
+    "deviceid": "collect:pntvVQvzf1m9M9kt",
+    "change_ver": "",
+    "username": "Abdul-Mugni Amil, Adju",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "d98eefb0-c588-463c-b2a6-edbf9e04b582",
+      "site_id": "0906611000",
+      "site_name": "Patikul, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906611000",
+      "municipality_label": "Patikul",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0.3333333333333333",
+        "dscale_fxn_note": "33",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Farahner Hanizah Hayudini",
+      "uploadedby": "Abdul-Mughni A. Adju"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3",
+      "instanceName": "Patikul, Sulu"
+    },
+    "KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3",
+    "SubmitterID": "903",
+    "SubmitterName": "Abdul-Mugni Amil, Adju",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:pntvVQvzf1m9M9kt",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3",
+        "KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3",
+        "KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3",
+        "KEY": "uuid:d7bc2733-d30b-455c-8564-4be676ae7de3/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-05T01:41:41.469Z",
+    "starttime": "2025-11-05T09:40:39.198+08:00",
+    "endtime": "2025-11-05T09:41:38.006+08:00",
+    "deviceid": "collect:c1WrapnQFkmwPJGx",
+    "change_ver": "",
+    "username": "Adawiya Tautuh Sikar",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "96a3dee8-3a94-44b8-8c9f-7558602a655d",
+      "site_id": "0906616000",
+      "site_name": "Panglima Estino (New Panamao), Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906616000",
+      "municipality_label": "Panglima Estino (New Panamao)",
+      "details": "",
+      "auto_date": "2025-11-05",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Sitti Badria I Saji-in",
+      "uploadedby": "Adawiya T Sikar"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:9357558f-8769-45e8-9ea1-6087216ff1b6",
+      "instanceName": "Panglima Estino (New Panamao), Sulu"
+    },
+    "KEY": "uuid:9357558f-8769-45e8-9ea1-6087216ff1b6",
+    "SubmitterID": "907",
+    "SubmitterName": "Adawiya Tautuh Sikar",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:c1WrapnQFkmwPJGx",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "",
+          "dscale_score1": "",
+          "dscale_b": "",
+          "dscale_score2": "",
+          "dscale_c": "",
+          "dscale_score3": "",
+          "dscale_d": "",
+          "dscale_score4": "",
+          "dscale_e": "",
+          "dscale_score5": "",
+          "dscale_f": "",
+          "dscale_score6": "",
+          "dscale_g": "",
+          "dscale_score7": "",
+          "dscale_total": "",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:9357558f-8769-45e8-9ea1-6087216ff1b6",
+        "KEY": "uuid:9357558f-8769-45e8-9ea1-6087216ff1b6/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-04T09:18:30.583Z",
+    "starttime": "2025-11-04T17:17:20.461+08:00",
+    "endtime": "2025-11-04T17:18:30.134+08:00",
+    "deviceid": "odk.ncp.org.ph:vLJY8ZLnbfraA1C0",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "7d100280-32f7-4ce1-bb3d-d9c9180c0865",
+      "site_id": "0906608000",
+      "site_name": "Pangutaran, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906608000",
+      "municipality_label": "Pangutaran",
+      "details": "",
+      "auto_date": "2025-11-04",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "me",
+      "uploadedby": "me"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:05de4e5c-47b9-4cc5-89d3-dd836ad29e20",
+      "instanceName": "Pangutaran, Sulu"
+    },
+    "KEY": "uuid:05de4e5c-47b9-4cc5-89d3-dd836ad29e20",
+    "SubmitterID": "737",
+    "SubmitterName": "Aida M. Abaton",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "0",
+          "dscale_score3": "0",
+          "dscale_d": "0",
+          "dscale_score4": "0",
+          "dscale_e": "0",
+          "dscale_score5": "0",
+          "dscale_f": "0",
+          "dscale_score6": "0",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "0",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:05de4e5c-47b9-4cc5-89d3-dd836ad29e20",
+        "KEY": "uuid:05de4e5c-47b9-4cc5-89d3-dd836ad29e20/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-04T09:01:03.023Z",
+    "starttime": "2025-11-04T16:10:35.736+08:00",
+    "endtime": "2025-11-04T17:04:25.571+08:00",
+    "deviceid": "odk.ncp.org.ph:nyOoKPyikphcmQ8H",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "b8fecc5a-3893-468f-bd57-3f1f690acd07",
+      "site_id": "0906606000",
+      "site_name": "Hadji Panglima Tahil (Marunggas), Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906606000",
+      "municipality_label": "Hadji Panglima Tahil (Marunggas)",
+      "details": "",
+      "auto_date": "2025-11-04",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "3",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "SITTI FATIMA F. ADJULANI",
+      "uploadedby": "RUDIMAR SABTULA"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4",
+      "instanceName": "Hadji Panglima Tahil (Marunggas), Sulu"
+    },
+    "KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4",
+    "SubmitterID": "699",
+    "SubmitterName": "Rudimar S. Sabtula",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4",
+        "KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4",
+        "KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "0",
+          "dscale_score2": "0",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "5",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4",
+        "KEY": "uuid:499a75d5-00f4-4511-97ed-706521d43ea4/note_functional_anthrop/dscale[3]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-11-04T07:47:45.704Z",
+    "starttime": "2025-11-03T20:21:47.457+08:00",
+    "endtime": "2025-11-03T20:23:36.264+08:00",
+    "deviceid": "collect:GzpxzFZl0H2ACalL",
+    "change_ver": "",
+    "username": "Arrwynn Indanan A. Daud",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "b44afc24-e87c-4651-8c47-15bbcbd7e41d",
+      "site_id": "0906614000",
+      "site_name": "Tapul, Sulu",
+      "region": "0900000000",
+      "region_label": "Region IX (Zamboanga Peninsula)",
+      "province": "0906600000",
+      "province_label": "Sulu",
+      "municipality": "0906614000",
+      "municipality_label": "Tapul",
+      "details": "",
+      "auto_date": "2025-11-03",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Arrwyn Indanan A. Daud",
+      "uploadedby": "Arrwyn Indanan A. Daud"
+    },
+    "meta": {
+      "audit": "audit.csv",
+      "instanceID": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09",
+      "instanceName": "Tapul, Sulu"
+    },
+    "KEY": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09",
+    "SubmitterID": "904",
+    "SubmitterName": "Arrwynn Indanan A. Daud",
+    "AttachmentsPresent": "1",
+    "AttachmentsExpected": "1",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "collect:GzpxzFZl0H2ACalL",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09",
+        "KEY": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "0",
+          "dscale_score7": "0",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09",
+        "KEY": "uuid:bb9934a0-8b38-470e-958c-6849d079fe09/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-10-08T08:28:48.713Z",
+    "starttime": "2025-10-08T15:35:45.053+08:00",
+    "endtime": "2025-10-08T16:28:48.387+08:00",
+    "deviceid": "odk.ncp.org.ph:5XqkfuzRvwS3CpTX",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "00",
+      "list_site": "f86c52c6-1718-4962-a8a5-c158f47cfb7f",
+      "site_id": "1908813000",
+      "site_name": "Mamasapano, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908813000",
+      "municipality_label": "Mamasapano",
+      "details": "",
+      "auto_date": "2025-10-08",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Cess",
+      "uploadedby": "Jhaz"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:5c604e0e-3a86-4ef8-aba9-28d27cd88ec3",
+      "instanceName": "Mamasapano, Maguindanao del Sur"
+    },
+    "KEY": "uuid:5c604e0e-3a86-4ef8-aba9-28d27cd88ec3",
+    "SubmitterID": "616",
+    "SubmitterName": "Cassandra Marie",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:5c604e0e-3a86-4ef8-aba9-28d27cd88ec3",
+        "KEY": "uuid:5c604e0e-3a86-4ef8-aba9-28d27cd88ec3/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-09-03T07:15:25.693Z",
+    "starttime": "2025-09-03T15:13:52.757+08:00",
+    "endtime": "2025-09-03T15:15:18.226+08:00",
+    "deviceid": "odk.ncp.org.ph:VJ4ABtUQGXtlZ4VB",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "476e777a-69d8-4e3f-99c1-f6e06f16407b",
+      "site_id": "1908822000",
+      "site_name": "South Upi, Maguindanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1908800000",
+      "province_label": "Maguindanao del Sur",
+      "municipality": "1908822000",
+      "municipality_label": "South Upi",
+      "details": "",
+      "auto_date": "2025-09-03",
+      "year": "2023"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "0",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Rebecca R. Tenorio",
+      "uploadedby": "Dhejay C. Maramara"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:030536d6-bec1-455f-a46f-ecc0c5ff710b",
+      "instanceName": "South Upi, Maguindanao del Sur"
+    },
+    "KEY": "uuid:030536d6-bec1-455f-a46f-ecc0c5ff710b",
+    "SubmitterID": "584",
+    "SubmitterName": "Andrew",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": []
+  },
+  {
+    "SubmissionDate": "2025-09-03T05:47:21.347Z",
+    "starttime": "2025-09-03T12:16:54.310+08:00",
+    "endtime": "2025-09-03T13:47:20.184+08:00",
+    "deviceid": "odk.ncp.org.ph:eQLYLHQKrUuCFzsl",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "ff6152d9-9fb3-493e-a2cf-2f9d5c4aca49",
+      "site_id": "1906602000",
+      "site_name": "Jolo (Capital), Sulu",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1906600000",
+      "province_label": "Sulu",
+      "municipality": "1906602000",
+      "municipality_label": "Jolo (Capital)",
+      "details": "",
+      "auto_date": "2025-09-03",
+      "year": "2023"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "5",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "5",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "PNC Angel",
+      "uploadedby": "MNAO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+      "instanceName": "Jolo (Capital), Sulu"
+    },
+    "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+    "SubmitterID": "616",
+    "SubmitterName": "Cassandra Marie",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+        "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+        "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5/note_functional_anthrop/dscale[2]"
+      },
+      {
+        "repeat_num": "3",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+        "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5/note_functional_anthrop/dscale[3]"
+      },
+      {
+        "repeat_num": "4",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+        "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5/note_functional_anthrop/dscale[4]"
+      },
+      {
+        "repeat_num": "5",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5",
+        "KEY": "uuid:954925db-dfde-4d90-bf01-0283614fcbc5/note_functional_anthrop/dscale[5]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-09-03T03:46:29.828Z",
+    "starttime": "2025-09-03T11:45:13.969+08:00",
+    "endtime": "2025-09-03T11:46:28.134+08:00",
+    "deviceid": "odk.ncp.org.ph:EHs2mJ5eBhwwnOjh",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a2a47dea-a1e6-4bde-9452-0bcc64d44589",
+      "site_id": "1903627000",
+      "site_name": "Taraka, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903627000",
+      "municipality_label": "Taraka",
+      "details": "",
+      "auto_date": "2025-09-03",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "1",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "1",
+        "dscale_fxn_note": "100",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Mayor",
+      "uploadedby": "MNAO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:65e12639-967c-4673-9b3f-bb3a984b3444",
+      "instanceName": "Taraka, Lanao del Sur"
+    },
+    "KEY": "uuid:65e12639-967c-4673-9b3f-bb3a984b3444",
+    "SubmitterID": "588",
+    "SubmitterName": "Raihana",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "1",
+          "dscale_score1": "1",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "7",
+          "dscale_fxn": "1"
+        },
+        "PARENT_KEY": "uuid:65e12639-967c-4673-9b3f-bb3a984b3444",
+        "KEY": "uuid:65e12639-967c-4673-9b3f-bb3a984b3444/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-09-03T03:45:15.066Z",
+    "starttime": "2025-09-03T11:44:02.938+08:00",
+    "endtime": "2025-09-03T11:45:13.287+08:00",
+    "deviceid": "odk.ncp.org.ph:EHs2mJ5eBhwwnOjh",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a2a47dea-a1e6-4bde-9452-0bcc64d44589",
+      "site_id": "1903627000",
+      "site_name": "Taraka, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903627000",
+      "municipality_label": "Taraka",
+      "details": "",
+      "auto_date": "2025-09-03",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "1",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Mayor Pangandaman",
+      "uploadedby": "MNAO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:2a73bf15-c8b5-4408-b4dd-3d56a6ebf721",
+      "instanceName": "Taraka, Lanao del Sur"
+    },
+    "KEY": "uuid:2a73bf15-c8b5-4408-b4dd-3d56a6ebf721",
+    "SubmitterID": "588",
+    "SubmitterName": "Raihana",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:2a73bf15-c8b5-4408-b4dd-3d56a6ebf721",
+        "KEY": "uuid:2a73bf15-c8b5-4408-b4dd-3d56a6ebf721/note_functional_anthrop/dscale[1]"
+      }
+    ]
+  },
+  {
+    "SubmissionDate": "2025-09-03T03:39:51.520Z",
+    "starttime": "2025-09-03T11:31:17.754+08:00",
+    "endtime": "2025-09-03T11:39:49.903+08:00",
+    "deviceid": "odk.ncp.org.ph:EHs2mJ5eBhwwnOjh",
+    "change_ver": "",
+    "username": "username not found",
+    "site_info": {
+      "note": "",
+      "real_training": "01",
+      "list_site": "a2a47dea-a1e6-4bde-9452-0bcc64d44589",
+      "site_id": "1903627000",
+      "site_name": "Taraka, Lanao del Sur",
+      "region": "1900000000",
+      "region_label": "Bangsamoro Autonomous Region in Muslim Mindanao (BARMM)",
+      "province": "1903600000",
+      "province_label": "Lanao del Sur",
+      "municipality": "1903627000",
+      "municipality_label": "Taraka",
+      "details": "",
+      "auto_date": "2025-09-03",
+      "year": "2024"
+    },
+    "note_functional_anthrop": {
+      "dscale_num": "2",
+      "note_func_assessment": "",
+      "functionality_result": {
+        "dscale_fxn_num": "0",
+        "dscale_fxn_num_note": "",
+        "dscale_fxn_perc": "0",
+        "dscale_fxn_note": "0",
+        "dscale_fxn_perc_note": ""
+      }
+    },
+    "lgu_verified": {
+      "approvedby": "Mayor Pangandaman",
+      "uploadedby": "MNAO"
+    },
+    "meta": {
+      "audit": "",
+      "instanceID": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628",
+      "instanceName": "Taraka, Lanao del Sur"
+    },
+    "KEY": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628",
+    "SubmitterID": "588",
+    "SubmitterName": "Raihana",
+    "AttachmentsPresent": "0",
+    "AttachmentsExpected": "0",
+    "Status": "",
+    "ReviewState": "",
+    "DeviceID": "",
+    "Edits": "0",
+    "FormVersion": "4/9/2025 5:04:29",
+    "audit_repeats": [],
+    "dscale_repeats": [
+      {
+        "repeat_num": "1",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628",
+        "KEY": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628/note_functional_anthrop/dscale[1]"
+      },
+      {
+        "repeat_num": "2",
+        "digitalscale": {
+          "dscale_note": "",
+          "dscale_a": "0",
+          "dscale_score1": "0",
+          "dscale_b": "1",
+          "dscale_score2": "1",
+          "dscale_c": "1",
+          "dscale_score3": "1",
+          "dscale_d": "1",
+          "dscale_score4": "1",
+          "dscale_e": "1",
+          "dscale_score5": "1",
+          "dscale_f": "1",
+          "dscale_score6": "1",
+          "dscale_g": "1",
+          "dscale_score7": "1",
+          "dscale_total": "6",
+          "dscale_fxn": "0"
+        },
+        "PARENT_KEY": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628",
+        "KEY": "uuid:aa38b1ec-f340-45e1-bee9-0204780b2628/note_functional_anthrop/dscale[2]"
+      }
+    ]
+  }
+]
