@@ -77,16 +77,13 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: (id) => {
-          // Put all node_modules into a vendor chunk
-          if (id.includes('node_modules')) {
-            if (id.includes('chart.js') || id.includes('react-chartjs-2')) {
-              return 'vendor-charts';
-            }
-            if (id.includes('react') || id.includes('react-dom') || id.includes('react-router')) {
-              return 'vendor-core';
-            }
-            return 'vendor';
-          }
+  if (!id.includes('node_modules/')) return;
+  const pkg = id.split('node_modules/').pop();
+  if (pkg.startsWith('chart.js/') || pkg.startsWith('react-chartjs-2/')) {
+    return 'vendor-charts';
+  }
+  return 'vendor';
+},
         },
       },
     },
