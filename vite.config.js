@@ -89,4 +89,4 @@ export default defineConfig({
     },
     chunkSizeWarningLimit: 800, // Optional: Increase limit since we are splitting anyway
   },
-});
+);
