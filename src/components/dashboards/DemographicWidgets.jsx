@@ -1,15 +1,11 @@
+import { NO_DATA, displayNumber, displayPercent, sumReported, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from 'chart.js';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import { Bar, Doughnut } from '../ReportedChart';
 import { useDemographicAnalytics } from '../../utils/useDemographicAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
-const displayNumber = value => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-const displayPercent = value => value == null ? '—' : `${displayNumber(value)}%`;
-const share = (value, total) => total > 0 && value != null ? value / total * 100 : null;
-// A zero is a real reported count, not a missing value.
-const zero = value => value == null ? 0 : value;
 
 const DemographicWidgets = ({ filters = {}, offlineMode }) => {
     const analytics = useDemographicAnalytics(filters, offlineMode);
@@ -21,65 +17,35 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Key Figures</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const v = analytics.values;
-    const stats = {
-        totalPop: zero(v.totalPop),
-        totalHH: zero(v.totalHH),
-        totalBrgys: zero(v.totalBrgys),
-        avgPoverty: v.avgPoverty,
-        pop059: zero(v.pop059),
-        popPLW: zero(v.popPLW),
-        popIP: zero(v.popIP),
-        popWRA: zero(v.popWRA),
-        rhuCount: zero(v.rhuCount),
-        bhsCount: zero(v.bhsCount),
-        phlCount: zero(v.phlCount),
-        nonphlCount: zero(v.nonphlCount),
-        edcCount: zero(v.edcCount),
-        dccCount: zero(v.dccCount),
-        brgyIsland: zero(v.brgyIsland),
-        brgyMount: zero(v.brgyMount),
-        brgyGida: zero(v.brgyGida),
-        brgyHrisk: zero(v.brgyHrisk),
-        pop06m: zero(v.pop06m),
-        pop611m: zero(v.pop611m),
-        pop1223m: zero(v.pop1223m),
-        pop24m: zero(v.pop24m),
-        pop4yr: zero(v.pop4yr),
-        avgHh: v.avgHh,
-        primaryTotal: zero(v.primaryTotal),
-        birthingTotal: zero(v.birthingTotal),
-        childhoodTotal: zero(v.childhoodTotal)
-    };
-
     const tooltipPercentageCallback = context => {
         const { dataset, dataIndex, label, raw } = context;
         const percent = dataset.reportedPercentages ? dataset.reportedPercentages[dataIndex] :
-            share(raw, dataset.data.reduce((sum, value) => sum + (value ?? 0), 0));
-        return `${label}: ${displayNumber(raw)} (${displayPercent(percent)})`;
+            sharePercent(raw, sumReported(...dataset.data));
+        return `${label}: ${displayNumber(raw)}${percent != null ? ` (${displayPercent(percent)})` : ''}`;
     };
 
     const brgyData = {
         labels: ['Regular', 'Island', 'Mountainous', 'GIDA', 'High-risk'],
         datasets: [{
-            data: [zero(v.regularIndicator), stats.brgyIsland, stats.brgyMount, stats.brgyGida, stats.brgyHrisk],
+            data: [v.regularIndicator, v.brgyIsland, v.brgyMount, v.brgyGida, v.brgyHrisk],
             reportedPercentages: [v.regularPct, v.brgyIslandPct, v.brgyMountPct, v.brgyGidaPct, v.brgyHriskPct],
             backgroundColor: ['#4caf50', '#2196f3', '#9c27b0', '#ff9800', '#f44336']
         }]
     };
 
     const incomeSources = {
-        Agriculture: zero(v.agriculture),
-        Fishing: zero(v.fishing),
-        Mining: zero(v.mining),
-        Tourism: zero(v.tourism),
-        Others: zero(v.otherIncome)
+        Agriculture: v.agriculture,
+        Fishing: v.fishing,
+        Mining: v.mining,
+        Tourism: v.tourism,
+        Others: v.otherIncome
     };
     const incScrData = {
         labels: Object.keys(incomeSources),
@@ -90,11 +56,11 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
     };
 
     const incomeClasses = {
-        '1st': zero(v.income1),
-        '2nd': zero(v.income2),
-        '3rd': zero(v.income3),
-        '4th': zero(v.income4),
-        '5th': zero(v.income5)
+        '1st': v.income1,
+        '2nd': v.income2,
+        '3rd': v.income3,
+        '4th': v.income4,
+        '5th': v.income5
     };
     const incClassData = {
         labels: Object.keys(incomeClasses),
@@ -109,7 +75,7 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
         datasets: [{
             label: 'Population',
             reportedPercentages: [v.pop06mPct, v.pop611mPct, v.pop1223mPct, v.pop24mPct, v.pop4yrPct],
-            data: [stats.pop06m, stats.pop611m, stats.pop1223m, stats.pop24m, stats.pop4yr],
+            data: [v.pop06m, v.pop611m, v.pop1223m, v.pop24m, v.pop4yr],
             backgroundColor: 'rgba(76, 175, 80, 0.8)',
             borderRadius: 6
         }]
@@ -119,27 +85,30 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
         <>
             <div className="key-figures-panel">
                 <h3>Key Figures</h3>
+                <p style={{ color: '#555', margin: '0 0 1rem' }}>
+                    {analytics.ou.name} · {filters.year ? 'Reporting year' : 'Latest reported year'}: <strong>{analytics.period}</strong>
+                </p>
                 <div className="indicators-row">
                     <div className="indicator-card">
                         <div className="indicator-name">Total Population</div>
-                        <div className="indicator-value">{displayNumber(stats.totalPop)}</div>
-                        <div className="indicator-sub">Recent Count</div>
+                        <div className="indicator-value">{displayNumber(v.totalPop)}</div>
+                        <div className="indicator-sub">Population reported for {analytics.period}</div>
                     </div>
                     <div className="indicator-card">
                         <div className="indicator-name">Households</div>
-                        <div className="indicator-value">{displayNumber(stats.totalHH)}</div>
-                        <div className="indicator-sub">Avg {displayNumber(stats.avgHh)} / HH</div>
+                        <div className="indicator-value">{displayNumber(v.totalHH)}</div>
+                        <div className="indicator-sub">{v.avgHh != null ? `Avg ${displayNumber(v.avgHh)} / HH` : NO_DATA}</div>
                     </div>
                     <div className="indicator-card">
                         <div className="indicator-name">Total Barangays</div>
-                        <div className="indicator-value">{displayNumber(stats.totalBrgys)}</div>
+                        <div className="indicator-value">{displayNumber(v.totalBrgys)}</div>
                         <div className="indicator-sub">
-                            {displayNumber(stats.brgyGida)} GIDA · {displayPercent(v.brgyGidaPct)}
+                            {v.brgyGida != null ? `${displayNumber(v.brgyGida)} GIDA` : NO_DATA}{v.brgyGidaPct != null && ` · ${displayPercent(v.brgyGidaPct)}`}
                         </div>
                     </div>
                     <div className="indicator-card">
                         <div className="indicator-name">Poverty Rate</div>
-                        <div className="indicator-value" style={{ color: '#d32f2f' }}>{displayPercent(stats.avgPoverty)}</div>
+                        <div className="indicator-value" style={{ color: '#d32f2f' }}>{displayPercent(v.avgPoverty)}</div>
                         <div className="indicator-sub">Poverty Incidence</div>
                     </div>
                 </div>
@@ -149,23 +118,23 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
                     <div className="coverage-grid">
                         <div className="coverage-item">
                             <div className="coverage-label">Children 0-59 months</div>
-                            <div className="coverage-value">{displayNumber(stats.pop059)}</div>
-                            <div className="coverage-perc">{displayPercent(v.children_0_59)}</div>
+                            <div className="coverage-value">{displayNumber(v.pop059)}</div>
+                            {v.children_0_59 != null && <div className="coverage-perc">{displayPercent(v.children_0_59)}</div>}
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">Pregnant/Lactating</div>
-                            <div className="coverage-value">{displayNumber(stats.popPLW)}</div>
-                            <div className="coverage-perc">{displayPercent(v.pregnant_lactating)}</div>
+                            <div className="coverage-value">{displayNumber(v.popPLW)}</div>
+                            {v.pregnant_lactating != null && <div className="coverage-perc">{displayPercent(v.pregnant_lactating)}</div>}
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">Indigenous People</div>
-                            <div className="coverage-value">{displayNumber(stats.popIP)}</div>
-                            <div className="coverage-perc">{displayPercent(v.indigenous)}</div>
+                            <div className="coverage-value">{displayNumber(v.popIP)}</div>
+                            {v.indigenous != null && <div className="coverage-perc">{displayPercent(v.indigenous)}</div>}
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">Women 10-49 y/o</div>
-                            <div className="coverage-value">{displayNumber(stats.popWRA)}</div>
-                            <div className="coverage-perc">{displayPercent(v.women_10_49)}</div>
+                            <div className="coverage-value">{displayNumber(v.popWRA)}</div>
+                            {v.women_10_49 != null && <div className="coverage-perc">{displayPercent(v.women_10_49)}</div>}
                         </div>
                     </div>
                 </div>
@@ -176,24 +145,24 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
                         label="Primary Health Facilities"
                         reported totalPercent={v.primaryPct}
                         segments={[
-                            { label: 'Rural Health Units', value: stats.rhuCount, percent: v.rhuPct, color: '#2e7d32' },
-                            { label: 'Barangay Health Stations', value: stats.bhsCount, percent: v.bhsPct, color: '#4caf50' }
+                            { label: 'Rural Health Units', value: v.rhuCount, percent: v.rhuPct, color: '#2e7d32' },
+                            { label: 'Barangay Health Stations', value: v.bhsCount, percent: v.bhsPct, color: '#4caf50' }
                         ]}
                     />
                     <MultiSegmentProgress
                         label="Birthing Facilities"
                         reported totalPercent={v.birthingPct}
                         segments={[
-                            { label: 'PhilHealth Accredited', value: stats.phlCount, percent: v.phlPct, color: '#4caf50' },
-                            { label: 'Non-PhilHealth Accredited', value: stats.nonphlCount, percent: v.nonphlPct, color: '#ff9800' }
+                            { label: 'PhilHealth Accredited', value: v.phlCount, percent: v.phlPct, color: '#4caf50' },
+                            { label: 'Non-PhilHealth Accredited', value: v.nonphlCount, percent: v.nonphlPct, color: '#ff9800' }
                         ]}
                     />
                     <MultiSegmentProgress
                         label="Early Childhood Care and Development"
                         reported totalPercent={v.childhoodPct}
                         segments={[
-                            { label: 'Early Childhood Development', value: stats.edcCount, percent: v.edcPct, color: '#2e7d32' },
-                            { label: 'Day Care', value: stats.dccCount, percent: v.dccPct, color: '#4caf50' }
+                            { label: 'Early Childhood Development', value: v.edcCount, percent: v.edcPct, color: '#2e7d32' },
+                            { label: 'Day Care', value: v.dccCount, percent: v.dccPct, color: '#4caf50' }
                         ]}
                     />
                 </div>
@@ -281,7 +250,7 @@ const DemographicWidgets = ({ filters = {}, offlineMode }) => {
 };
 
 const MultiSegmentProgress = ({ label, segments, reported, totalPercent }) => {
-    const totalValue = segments.reduce((sum, s) => sum + (s.value ?? 0), 0);
+    const totalValue = sumReported(...segments.map(s => s.value));
 
     return (
         <div className="progress-item multi" style={{ marginBottom: '1.5rem' }}>
@@ -295,7 +264,7 @@ const MultiSegmentProgress = ({ label, segments, reported, totalPercent }) => {
                         <div
                             key={idx}
                             style={{
-                                width: `${reported ? seg.percent ?? 0 : share(seg.value, totalValue) ?? 0}%`,
+                                width: `${reported ? seg.percent ?? 0 : sharePercent(seg.value, totalValue) ?? 0}%`,
                                 backgroundColor: seg.color,
                                 height: '100%',
                                 transition: 'width 0.4s ease'
@@ -304,13 +273,13 @@ const MultiSegmentProgress = ({ label, segments, reported, totalPercent }) => {
                     ))}
                 </div>
                 <span className="progress-value" style={{ minWidth: '85px', textAlign: 'right', fontWeight: 'bold' }}>
-                    {displayNumber(totalValue)} ({displayPercent(totalPercent)})
+                    {displayNumber(totalValue)}{totalPercent != null && ` (${displayPercent(totalPercent)})`}
                 </span>
             </div>
 
             <div className="progress-legend" style={{ display: 'flex', gap: '8px', marginTop: '10px', flexWrap: 'wrap' }}>
                 {segments.map((seg, idx) => {
-                    const segmentPerc = reported ? seg.percent : share(seg.value, totalValue);
+                    const segmentPerc = reported ? seg.percent : sharePercent(seg.value, totalValue);
                     return (
                         <div key={idx} style={{
                             display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.7rem',
@@ -318,7 +287,7 @@ const MultiSegmentProgress = ({ label, segments, reported, totalPercent }) => {
                         }}>
                             <i style={{ width: '8px', height: '8px', background: seg.color, borderRadius: '50%', display: 'inline-block' }}></i>
                             <span style={{ color: '#444' }}>
-                                {seg.label}: <strong>{displayNumber(seg.value)}</strong> ({displayPercent(segmentPerc)})
+                                {seg.label}: <strong>{displayNumber(seg.value)}</strong>{segmentPerc != null && ` (${displayPercent(segmentPerc)})`}
                             </span>
                         </div>
                     );

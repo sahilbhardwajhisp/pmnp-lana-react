@@ -1,12 +1,11 @@
+import { NO_DATA, displayNumber, displayPercent, isReported, hasReportedData, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title } from 'chart.js';
-import { Pie, Bar } from 'react-chartjs-2';
-import { Database } from 'lucide-react';
+import { Pie, Bar } from '../ReportedChart';
 import { useEquipmentSuppliesAnalytics } from '../../utils/useEquipmentSuppliesAnalytics';
 
 ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarElement, Title);
 
-const pctFmt = (v) => (v == null ? '—' : `${Number(v).toFixed(1)}%`);
 
 /**
  * Per-tool functionality assessment dashboard (hanging_scale, digital_scale,
@@ -22,39 +21,20 @@ const pctFmt = (v) => (v == null ? '—' : `${Number(v).toFixed(1)}%`);
 const AssessmentToolWidgets = ({ config, filters = {}, offlineMode }) => {
     const analytics = useEquipmentSuppliesAnalytics(filters, offlineMode);
 
-    // Empty state: no DHIS2 figures for this selection (no ODK fallback).
-    if (!analytics.values) {
-        return (
-            <div style={{ padding: '3rem', textAlign: 'center', backgroundColor: '#f9fafb', border: '2px dashed #e5e7eb', borderRadius: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', margin: '1rem 0' }}>
-                <div style={{ backgroundColor: '#f3f4f6', padding: '1rem', borderRadius: '50%', color: '#9ca3af' }}>
-                    <Database size={40} />
-                </div>
-                <div>
-                    <h3 style={{ margin: 0, color: '#374151', fontSize: '1.25rem', fontWeight: '600' }}>No Data Available</h3>
-                    <p style={{ margin: '0.25rem 0 0', color: '#6b7280', fontSize: '0.9rem' }}>
-                        {analytics.message || `No DHIS2 figures for ${config.name}.`}
-                    </p>
-                </div>
-            </div>
-        );
-    }
-
-    const tool = analytics.values.tools?.[config.id];
-    if (!tool) {
+    // Never put a no-data headline above a loading or error message. Equipment
+    // from a different tool is not evidence of data for the selected tool.
+    const tool = analytics.values?.tools?.[config.id];
+    if (!hasReportedData(tool)) {
         return (
             <div className="key-figures-panel">
                 <h3>{config.name}</h3>
-                <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    No DHIS2 figures for this selection.
-                </p>
+                <p role="status">{analytics.values ? NO_DATA : analytics.message || NO_DATA}</p>
             </div>
         );
     }
 
-    const functional = tool.functional || 0;
-    const defective = tool.defective || 0;
-    const hasStatus = functional > 0 || defective > 0;
-    const defectEntries = Object.entries(tool.defects || {}).filter(([, n]) => n > 0);
+    const { functional, defective } = tool;
+    const defectEntries = Object.entries(tool.defects ?? {}).filter(([, n]) => isReported(n));
 
     const pieOptions = {
         responsive: true,
@@ -63,11 +43,10 @@ const AssessmentToolWidgets = ({ config, filters = {}, offlineMode }) => {
             legend: { position: 'bottom' },
             tooltip: {
                 callbacks: {
-                    label: (context) => {
-                        const value = context.raw || 0;
-                        const total = context.chart.getDatasetMeta(0).total;
-                        const percentage = total > 0 ? ((value / total) * 100).toFixed(1) + '%' : '0%';
-                        return `${context.label}: ${value} (${percentage})`;
+                    label: ({ raw, label }) => {
+                        const pct = isReported(functional) && isReported(defective)
+                            ? sharePercent(raw, functional + defective) : null;
+                        return `${label}: ${displayNumber(raw)}${pct == null ? '' : ` (${displayPercent(pct, 1)})`}`;
                     },
                 },
             },
@@ -81,12 +60,7 @@ const AssessmentToolWidgets = ({ config, filters = {}, offlineMode }) => {
             legend: { display: false },
             tooltip: {
                 callbacks: {
-                    label: (context) => {
-                        const value = context.raw || 0;
-                        const total = context.chart.getDatasetMeta(0).total;
-                        const percentage = total > 0 ? ((value / total) * 100).toFixed(1) + '%' : '0%';
-                        return `${context.label}: ${value} (${percentage})`;
-                    },
+                    label: ({ label, raw }) => `${label}: ${displayNumber(raw)}`,
                 },
             },
         },
@@ -106,11 +80,11 @@ const AssessmentToolWidgets = ({ config, filters = {}, offlineMode }) => {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
                 <div style={{ background: '#f0f9ff', padding: '1rem', borderRadius: '10px', border: '1px solid #bae6fd' }}>
                     <small style={{ color: '#0369a1', fontWeight: 'bold' }}>AVAILABILITY RATE</small>
-                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#0c4a6e' }}>{pctFmt(tool.pctFunctional)}</div>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#0c4a6e' }}>{displayPercent(tool.pctFunctional, 1)}</div>
                 </div>
                 <div style={{ background: '#fff7ed', padding: '1rem', borderRadius: '10px', border: '1px solid #fed7aa' }}>
                     <small style={{ color: '#9a3412', fontWeight: 'bold' }}>COVERAGE STATUS</small>
-                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#7c2d12' }}>{pctFmt(tool.coverage)}</div>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold', color: '#7c2d12' }}>{displayPercent(tool.coverage, 1)}</div>
                 </div>
             </div>
 
@@ -118,37 +92,29 @@ const AssessmentToolWidgets = ({ config, filters = {}, offlineMode }) => {
                 <div style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', padding: '1rem', color: '#fff', borderRadius: '10px' }}>
                     <h4 style={{ fontSize: '0.8rem', margin: 0 }}>Functional Equipment</h4>
                     <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>
-                        {functional}
-                        {tool.pctFunctional != null && <span style={{ fontSize: '1rem', opacity: 0.8 }}>({pctFmt(tool.pctFunctional)})</span>}
+                        {displayNumber(functional)}
+                        {tool.pctFunctional != null && <span style={{ fontSize: '1rem', opacity: 0.8 }}>({displayPercent(tool.pctFunctional, 1)})</span>}
                     </div>
                 </div>
                 <div style={{ background: 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)', padding: '1rem', color: '#fff', borderRadius: '10px' }}>
                     <h4 style={{ fontSize: '0.8rem', margin: 0 }}>Defective Equipment</h4>
                     <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>
-                        {defective}
-                        {tool.pctDefective != null && <span style={{ fontSize: '1rem', opacity: 0.8 }}>({pctFmt(tool.pctDefective)})</span>}
+                        {displayNumber(defective)}
+                        {tool.pctDefective != null && <span style={{ fontSize: '1rem', opacity: 0.8 }}>({displayPercent(tool.pctDefective, 1)})</span>}
                     </div>
                 </div>
                 <div style={{ background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', padding: '1rem', color: '#fff', borderRadius: '10px' }}>
                     <h4 style={{ fontSize: '0.8rem', margin: 0 }}>Total Equipment</h4>
-                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>{tool.total}</div>
+                    <div style={{ fontSize: '1.8rem', fontWeight: 'bold' }}>{displayNumber(tool.total)}</div>
                 </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
                 <div style={{ background: '#fff', padding: '1rem', borderRadius: '8px', height: '300px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
-                    {hasStatus ? (
-                        <Pie data={statusChartData} options={{ ...pieOptions, plugins: { ...pieOptions.plugins, title: { display: true, text: 'Functionality Distribution' } } }} />
-                    ) : (
-                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af', fontSize: '0.9rem' }}>No functionality data recorded</div>
-                    )}
+                    <Pie data={statusChartData} options={{ ...pieOptions, plugins: { ...pieOptions.plugins, title: { display: true, text: 'Functionality Distribution' } } }} />
                 </div>
                 <div style={{ background: '#fff', padding: '1rem', borderRadius: '8px', height: '300px', boxShadow: '0 2px 4px rgba(0,0,0,0.05)' }}>
-                    {defectEntries.length > 0 ? (
-                        <Bar data={defectChartData} options={{ ...barOptions, plugins: { ...barOptions.plugins, title: { display: true, text: 'Reasons for Defect' } } }} />
-                    ) : (
-                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af', fontSize: '0.9rem' }}>No defect notes recorded</div>
-                    )}
+                    <Bar data={defectChartData} options={{ ...barOptions, plugins: { ...barOptions.plugins, title: { display: true, text: 'Reasons for Defect' } } }} />
                 </div>
             </div>
         </div>

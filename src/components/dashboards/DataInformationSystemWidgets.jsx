@@ -1,13 +1,11 @@
+import { NO_DATA, displayNumber, displayPercent, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import { Bar } from '../ReportedChart';
 import { useDataInformationAnalytics } from '../../utils/useDataInformationAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-const displayNumber = value => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-const zero = value => value == null ? 0 : value;
-const displayPercent = value => value == null ? '—' : `${displayNumber(value)}%`;
 
 const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
     const analytics = useDataInformationAnalytics(filters, offlineMode);
@@ -19,16 +17,17 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>IT Infrastructure Checklist</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const v = analytics.values;
-    const totalPCs = v.totalPCs ?? (zero(v.pcWithNet) + zero(v.pcWithoutNet));
-    // Indicator percent when present, else widget-consistent share.
-    const sharePct = (num, total) => total > 0 ? +((num / total) * 100).toFixed(2) : null;
+    // With only one inventory category reported, its share is unknown, not 100%.
+    const totalPCs = v.pcWithNet != null && v.pcWithoutNet != null ? v.pcWithNet + v.pcWithoutNet : null;
+    const withNetPct = v.pctPcWithInternet ?? sharePercent(v.pcWithNet, totalPCs);
+    const withoutNetPct = v.pctPcWithoutInternet ?? sharePercent(v.pcWithoutNet, totalPCs);
 
     const systems = [
         { label: 'FHSIS', yes: v.fhsisYes, responding: v.fhsisRespondingLguCount },
@@ -44,12 +43,12 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
         datasets: [
             {
                 label: 'BHS Qty',
-                data: [zero(v.pcWithNetBhs), zero(v.pcWithoutNetBhs), zero(v.printersBhs), zero(v.generatorsBhs), zero(v.emergencyLightsBhs)],
+                data: [v.pcWithNetBhs, v.pcWithoutNetBhs, v.printersBhs, v.generatorsBhs, v.emergencyLightsBhs],
                 backgroundColor: '#4e73df'
             },
             {
                 label: 'MNAO Qty',
-                data: [zero(v.pcWithNetMnao), zero(v.pcWithoutNetMnao), zero(v.printersMnao), zero(v.generatorsMnao), zero(v.emergencyLightsMnao)],
+                data: [v.pcWithNetMnao, v.pcWithoutNetMnao, v.printersMnao, v.generatorsMnao, v.emergencyLightsMnao],
                 backgroundColor: '#1cc88a'
             }
         ]
@@ -68,17 +67,17 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
                         <div className="coverage-item">
                             <div className="coverage-label">PC with Internet</div>
                             <div className="coverage-value">{displayNumber(v.pcWithNet)}</div>
-                            <div className="coverage-perc">{displayPercent(v.pctPcWithInternet ?? sharePct(v.pcWithNet, totalPCs))}</div>
+                            {withNetPct != null && <div className="coverage-perc">{displayPercent(withNetPct)}</div>}
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">PC without Internet</div>
                             <div className="coverage-value">{displayNumber(v.pcWithoutNet)}</div>
-                            <div className="coverage-perc">{displayPercent(v.pctPcWithoutInternet ?? sharePct(v.pcWithoutNet, totalPCs))}</div>
+                            {withoutNetPct != null && <div className="coverage-perc">{displayPercent(withoutNetPct)}</div>}
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">Licensed Office Software</div>
                             <div className="coverage-value">{displayNumber(v.licensedSoftwareLguCount)}</div>
-                            <div className="coverage-perc">{displayPercent(v.pctPcLicensedSoftware)}</div>
+                            {(v.pctPcLicensedSoftware) != null && <div className="coverage-perc">{displayPercent(v.pctPcLicensedSoftware)}</div>}
                         </div>
                     </div>
                     <div className="coverage-grid" style={{ marginTop: '.5rem' }}>
@@ -93,7 +92,7 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
                         <div className="coverage-item">
                             <div className="coverage-label">Printers</div>
                             <div className="coverage-value">{displayNumber(v.printers)}</div>
-                            <div className="coverage-perc">{displayPercent(v.pctPcWithPrinters)}</div>
+                            {(v.pctPcWithPrinters) != null && <div className="coverage-perc">{displayPercent(v.pctPcWithPrinters)}</div>}
                         </div>
                     </div>
                 </div>
@@ -117,7 +116,7 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
                 <div className="chart-card">
                     <h4>System Implementation Summary</h4>
                     {systems.map(sys => (
-                        <SummaryRow key={sys.label} label={`${sys.label} Present`} count={zero(sys.yes)} total={sys.responding} />
+                        <SummaryRow key={sys.label} label={`${sys.label} Present`} count={sys.yes} total={sys.responding} />
                     ))}
                 </div>
             </div>
@@ -128,8 +127,8 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
 const SummaryRow = ({ label, count, total }) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', padding: '12px 0', borderBottom: '1px solid #e3e6f0' }}>
         <span style={{ fontSize: '0.9rem', color: '#5a5c69' }}>{label}</span>
-        <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: count > 0 ? '#1cc88a' : '#e74a3b' }}>
-            {count}{total != null ? ` / ${total}` : ''}
+        <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: count == null ? '#555' : count > 0 ? '#1cc88a' : '#e74a3b' }}>
+            {displayNumber(count)}{total != null ? ` / ${total}` : ''}
         </span>
     </div>
 );

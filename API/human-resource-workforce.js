@@ -29,6 +29,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull, sumReported } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -233,24 +234,20 @@ export async function serveHumanResourceWorkforce(req, res, config) {
         );
 
         const values = {};
-        const hasAny = (payload.rows || []).some((row) => row[3] !== '' && row[3] != null);
         for (const row of payload.rows || []) {
-            const raw = row[3];
-            if (raw === '' || raw == null) continue;
-            const n = Number(raw);
-            if (!Number.isFinite(n)) continue;
+            const n = numberOrNull(row[3]);
+            if (n == null) continue;
             const field = SUM_FIELDS[row[0]];
             if (field) values[field] = n;
         }
 
+        const hasAny = Object.keys(values).length > 0;
         if (hasAny) {
-            const z = (k) => (values[k] ?? 0);
             // Derived values for the widget (only when the scope reported)
-            values.chwTrained = z('iycfChw') + z('imciChw') + z('pimamChw') + z('nieChw')
-                + z('tcnsdChw') + z('ohgChw') + z('eccd1Chw') + z('eccd2Chw');
-            values.chwTotal = values.chwTrained + z('chwUntrained');
-            values.hspPer1000 = values.population > 0 ? +((z('totalStaff') / values.population) * 1000).toFixed(2) : null;
-            values.bhwPer1000 = values.population > 0 ? +((z('bhws') / values.population) * 1000).toFixed(2) : null;
+            values.chwTrained = sumReported(values.iycfChw, values.imciChw, values.pimamChw, values.nieChw, values.tcnsdChw, values.ohgChw, values.eccd1Chw, values.eccd2Chw);
+            values.chwTotal = sumReported(values.chwTrained, values.chwUntrained);
+            values.hspPer1000 = values.population > 0 && values.totalStaff != null ? +((values.totalStaff / values.population) * 1000).toFixed(2) : null;
+            values.bhwPer1000 = values.population > 0 && values.bhws != null ? +((values.bhws / values.population) * 1000).toFixed(2) : null;
         }
 
         const periodLabel = hasAny ? (period === 'THIS_YEAR' ? String(currentYear) : period) : null;

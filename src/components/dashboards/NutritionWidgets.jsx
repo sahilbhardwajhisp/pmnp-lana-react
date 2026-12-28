@@ -1,11 +1,11 @@
+import { NO_DATA, displayNumber, displayPercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import { Bar } from '../ReportedChart';
 import { useNutritionAnalytics } from '../../utils/useNutritionAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-const displayNumber = value => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
 const metrics = [
     { label: 'Stunting', count: 'stunted', pct: 'pctStunting', tone: '', color: '#ee5a5a' },
     { label: 'Wasting', count: 'wasted', pct: 'pctWasting', tone: 'warning', color: '#f9a11d' },
@@ -22,7 +22,7 @@ const NutritionWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Key Nutrition Indicators</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
@@ -42,14 +42,20 @@ const NutritionWidgets = ({ filters = {}, offlineMode }) => {
         <div className="nutrition-widgets-wrapper">
             <div className="key-figures-panel">
                 <h3>Key Nutrition Indicators</h3>
+                <p style={{ color: '#555', margin: '0 0 1rem' }}>
+                    {analytics.ou.name && `${analytics.ou.name} · `}{filters.year ? 'Reporting year' : 'Latest reported year'}: <strong>{analytics.period}</strong>
+                </p>
                 {versions.map(({ label, suffix }) => (
                     <section key={label} aria-label={`OPT+ Data (${label})`}>
                         <h4 className="nutrition-version-title">OPT+ Data ({label})</h4>
                         <div className="nutrition-indicators">
                             {metrics.map(m => (
                                 <div className={`nutrition-card ${m.tone}`} key={m.count}>
-                                    <h5>{m.label} <span className="perc">({v[m.pct + suffix] == null ? '—' : `${displayNumber(v[m.pct + suffix])}%`})</span></h5>
+                                    <h5>{m.label} {v[m.pct + suffix] != null && <span className="perc">({displayPercent(v[m.pct + suffix])})</span>}</h5>
                                     <div className="value">{displayNumber(v[m.count + suffix])}</div>
+                                    {v[m.count + suffix] != null && v[m.pct + suffix] == null && (
+                                        <div className="count">Percentage: {NO_DATA}</div>
+                                    )}
                                 </div>
                             ))}
                         </div>
@@ -66,7 +72,7 @@ const NutritionWidgets = ({ filters = {}, offlineMode }) => {
 
                 <div className="charts-section">
                     <div className="chart-card">
-                        <h4>Prevalence Overview (Total Cases, v1)</h4>
+                        <h4>Total Cases by Indicator (v1)</h4>
                         {metrics.some(m => v[m.count] != null) ? (
                             <div className="chart-container">
                                 <Bar data={malnutritionData} role="img" aria-label="OPT+ v1 total cases by indicator; values are listed above" options={{
@@ -76,13 +82,13 @@ const NutritionWidgets = ({ filters = {}, offlineMode }) => {
                                         legend: { display: false },
                                         tooltip: { callbacks: { label: ctx => {
                                             const pct = v[metrics[ctx.dataIndex].pct];
-                                            return `${ctx.label}: ${displayNumber(ctx.raw)}${pct == null ? '' : ` (${displayNumber(pct)}% of OPT-covered children)`}`;
+                                            return `${ctx.label}: ${displayNumber(ctx.raw)}${pct == null ? '' : ` (reported prevalence: ${displayPercent(pct)})`}`;
                                         } } },
                                     },
                                     scales: { y: { beginAtZero: true } },
                                 }} />
                             </div>
-                        ) : <p>No OPT+ v1 case counts reported for this selection.</p>}
+                        ) : <p>{NO_DATA}</p>}
                     </div>
                 </div>
             </div>

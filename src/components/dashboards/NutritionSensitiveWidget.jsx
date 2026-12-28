@@ -1,13 +1,11 @@
+import { NO_DATA, displayNumber, displayPercent, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { useNutritionSensitiveAnalytics } from '../../utils/useNutritionSensitiveAnalytics';
 
-const displayNumber = value => value == null ? '—' : Number(value).toLocaleString('en-US');
-const displayPercent = value => value == null ? '—' : `${displayNumber(value)}%`;
-const zero = value => value == null ? 0 : value;
 // Percent from a DHIS2 indicator, else a widget-consistent share of the total.
 const pctOf = (indicator, num, total) => {
     if (indicator != null) return indicator;
-    return total > 0 ? +((num / total) * 100).toFixed(2) : null;
+    return sharePercent(num, total);
 };
 
 const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
@@ -20,15 +18,15 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Overview of Nutrition-Sensitive Services</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const v = analytics.values;
-    const TotalHH = zero(v.TotalHH);
-    const TotalBrgys = zero(v.TotalBrgys);
+    const TotalHH = v.TotalHH;
+    const TotalBrgys = v.TotalBrgys;
 
     return (
         <div className="main-content">
@@ -121,7 +119,7 @@ const ServiceCard = ({ label, value, type, percentage, showPct = true, suffix = 
         )}
         <div className="service-label" style={{ fontSize: '0.75rem', fontWeight: '600', paddingRight: '40px' }}>{label}</div>
         <div className="service-value" style={{ fontSize: '2rem', marginTop: '0.5rem', color: 'var(--primary-dark)' }}>
-            {value == null ? '—' : `${displayNumber(value)}${suffix}`}
+            {value == null ? NO_DATA : `${displayNumber(value)}${suffix}`}
         </div>
     </div>
 );
@@ -147,15 +145,15 @@ const CountGroupCard = ({ title, items, total }) => (
             {title}
         </h5>
         {items.map(i => {
-            const numericVal = Number(i.val) || 0;
+            const numericVal = i.val;
             let perc = null;
             if (i.pct != null) perc = i.pct;
-            else if (total > 0 && numericVal > 0) perc = +((numericVal / total) * 100).toFixed(1);
+            else perc = sharePercent(numericVal, total);
             return (
                 <div key={i.label} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.85rem' }}>
                     <span style={{ color: 'var(--text-dark)' }}>{i.label}</span>
                     <span style={{ fontWeight: '700', color: 'var(--primary-dark)' }}>
-                        {numericVal.toLocaleString()}{perc !== null && perc !== 100 ? ` (${perc}%)` : ''}
+                        {displayNumber(numericVal)}{perc != null && perc !== 100 ? ` (${displayPercent(perc)})` : ''}
                     </span>
                 </div>
             );

@@ -1,6 +1,7 @@
+import { NO_DATA, displayPercent, isReported, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from 'chart.js';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import { Bar, Doughnut } from '../ReportedChart';
 import { useFinancingAnalytics } from '../../utils/useFinancingAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
@@ -15,20 +16,18 @@ const FinancingWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Health and Nutrition Budget</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const v = analytics.values;
-    const totalLnap = v.totalLnap ?? 0;
-    const totalAip = v.totalAip ?? 0;
-    const totalExpended = v.totalExpended ?? 0;
-    const remainingObligation = v.remainingObligation ?? Math.max(0, totalAip - totalExpended);
-    const utilizationRate = v.utilizationRate ?? (totalAip > 0 ? (totalExpended / totalAip) * 100 : 0);
-
-    const formatPHP = (val) => new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(val);
+    const { totalLnap, totalAip, totalExpended } = v;
+    const remainingObligation = v.remainingObligation ?? (totalAip != null && totalExpended != null ? Math.max(0, totalAip - totalExpended) : null);
+    const utilizationRate = v.utilizationRate ?? sharePercent(totalExpended, totalAip);
+    const formatPHP = val => isReported(val)
+        ? new Intl.NumberFormat('en-PH', { style: 'currency', currency: 'PHP' }).format(val) : NO_DATA;
 
     const budgetChartData = {
         labels: ['Allocation (LNAP)', 'Obligation (AIP)', 'Expenditure'],
@@ -43,7 +42,7 @@ const FinancingWidgets = ({ filters = {}, offlineMode }) => {
     const distributionData = {
         labels: ['Expended', 'Remaining Obligation'],
         datasets: [{
-            data: [totalExpended, Math.max(0, remainingObligation)],
+            data: [totalExpended, remainingObligation != null ? Math.max(0, remainingObligation) : null],
             backgroundColor: ['#2196f3', '#eceff1']
         }]
     };
@@ -66,7 +65,7 @@ const FinancingWidgets = ({ filters = {}, offlineMode }) => {
                             {formatPHP(totalExpended)}
                         </BudgetCard>
                         <BudgetCard title="Utilization Rate" color="blue">
-                            {utilizationRate.toFixed(1)}%
+                            {displayPercent(utilizationRate, 1)}
                         </BudgetCard>
                     </div>
                 </div>

@@ -24,6 +24,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -147,10 +148,8 @@ export async function serveStakeholderPartnerships(req, res, config) {
 
         const values = {};
         for (const row of payload.rows || []) {
-            const raw = row[3];
-            if (raw === '' || raw == null) continue;
-            const n = Number(raw);
-            if (!Number.isFinite(n)) continue;
+            const n = numberOrNull(row[3]);
+            if (n == null) continue;
             const field = SUM_FIELDS[row[0]];
             if (field) values[field] = n;
         }

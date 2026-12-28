@@ -1,56 +1,25 @@
 /**
- * Nutrition Status dashboard — DHIS2 API call script.
- *
- * One file per dashboard (see API/demographic-socio-economic.js for the
- * shared conventions: server-side module, credentials from .env, retry
- * against the flaky gateway, ouMode=THIS_AND_DESCENDANTS scoping).
- *
- * The source analytics queries supplied for this dashboard contain 10 count
- * data elements and 8 prevalence indicators. The count data elements provide
- * the v1/v2 case totals and OPT+ coverage; the indicators provide the reported
- * percentages plus numerator/denominator metadata. The route keeps the app's
- * selected year and geography behavior: it replaces USER_ORGUNIT with the
- * resolved org unit and rolls up its descendants server-side.
- * Existing values keys are v1; their V2-suffixed counterparts are OPT+ v2.
- * Source count UIDs: GYUzBjNGbdJ, Xeh0z8r2ow8, prlKNHhZ1yb, SV1eFesKEYT,
- * kD4M0W876FE, Nru5jM59i7I, aQDhZCgclug, iMZSmZ0u8RP, and the two OPT+
- * coverage elements fphU0NAtkgR.QWSbexgK5gJ / fphU0NAtkgR.YgjEkEuZgdy.
- * Source percentage UIDs: J8JZw8I6x9K, TuNwUX14NFy, ZS4DNYsjHoR,
- * kO5bMUukcGC, zsDpL8uRYec, Qukygje8jIQ, PJRuLRVX1K0, FiGx9kWLcNh.
- *
- * Route: GET /api/dhis2/nutrition-status[?year=YYYY&scope=region|province|municipality&code=<PSGC>]
- * Response:
- *   { source: 'dhis2', period: '2026'|null, ou: { name, scope }, values: {...} }
- *   When `period` is null / `values` is empty the dashboard shows its
- *   empty state (Nutrition Status renders DHIS2 only, no ODK fallback).
+ * Nutrition Status: one annual OPT+ snapshot from the count and prevalence reports.
+ * GET /api/dhis2/nutrition-status[?year=YYYY&scope=region|province|municipality&code=<PSGC>]
+ * Returns { source, period, ou, values }; period is null for a successful empty selection.
+ * Both DHIS2 requests and all authentication are server-side.
  */
-
 import { Buffer } from 'node:buffer';
+import { numberOrNull } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
-const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
+const API_BASE = 'https://pmnpis.org.ph/app/api';
+const ALL_YEARS = 'THIS_YEAR;LAST_5_YEARS';
+const USER_OU = 'USER_ORGUNIT';
 const LEVELS = { region: 2, province: 3, municipality: 4 };
 
-// dx UID -> dashboard field.
-// The supplied count URL has 10 data elements: four current case totals and
-// coverage, plus the equivalent v2 fields. The source URL does not force an
-// aggregationType, so the server uses each item's configured DHIS2 aggregation.
+// Ordered as in the count URL: eight case totals, then two distinct coverage counts.
 const COUNT_FIELDS = {
-    'fphU0NAtkgR.QWSbexgK5gJ': 'optCount',       // OPT Coverage (v1)
-    'fphU0NAtkgR.YgjEkEuZgdy': 'optCountV2',     // OPT Coverage (v2)
-    GYUzBjNGbdJ: 'stunted',                       // Stunted (v1)
-    Xeh0z8r2ow8: 'wasted',                        // Wasted (v1)
-    prlKNHhZ1yb: 'underweight',                   // Underweight (v1)
-    SV1eFesKEYT: 'overweight',                    // Overweight/Obese (v1)
-    kD4M0W876FE: 'stuntedV2',                     // Stunted (v2)
-    Nru5jM59i7I: 'wastedV2',                      // Wasted (v2)
-    aQDhZCgclug: 'underweightV2',                 // Underweight (v2)
-    iMZSmZ0u8RP: 'overweightV2',                  // Overweight/Obese (v2)
+    GYUzBjNGbdJ: 'stunted', Xeh0z8r2ow8: 'wasted', prlKNHhZ1yb: 'underweight', SV1eFesKEYT: 'overweight',
+    kD4M0W876FE: 'stuntedV2', Nru5jM59i7I: 'wastedV2', aQDhZCgclug: 'underweightV2', iMZSmZ0u8RP: 'overweightV2',
+    'fphU0NAtkgR.QWSbexgK5gJ': 'optCount', 'fphU0NAtkgR.YgjEkEuZgdy': 'optCountV2',
 };
-
-// DHIS2 indicator UID -> case-count field, reported percentage field,
-// version-specific coverage field. The supplied percentage URL contains four
-// v1 indicators and four v2 indicators.
+// [case count, *reported* prevalence, version-specific coverage]. Never infer a percentage.
 const INDICATORS = {
     J8JZw8I6x9K: ['stunted', 'pctStunting', 'optCount'],
     TuNwUX14NFy: ['wasted', 'pctWasting', 'optCount'],
@@ -62,146 +31,171 @@ const INDICATORS = {
     FiGx9kWLcNh: ['overweightV2', 'pctOverweightV2', 'optCountV2'],
 };
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-function buildQuery(baseUrl, fields, ou, period, aggregationType) {
-    const q = new URLSearchParams({
-        dimension: 'dx:' + Object.keys(fields).join(';'), filter: 'ou:' + ou,
-        ouMode: 'THIS_AND_DESCENDANTS', showHierarchy: 'false', hierarchyMeta: 'false',
-        includeMetadataDetails: 'true', includeNumDen: 'true', skipRounding: 'false',
-        completedOnly: 'false', outputIdScheme: 'UID',
-    });
-    q.append('dimension', 'pe:' + period);
-    if (aggregationType) q.set('aggregationType', aggregationType);
-    return `${baseUrl}/analytics.json?${q}`;
+function connection(config) {
+    try {
+        const base = new URL(config.DHIS2_NUTRITION_STATUS_BASE_URL || API_BASE);
+        if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash) return null;
+        let { DHIS2_NUTRITION_STATUS_USERNAME: user, DHIS2_NUTRITION_STATUS_PASSWORD: pass } = config;
+        // A different instance must opt in with its own credentials. Never mix credential pairs.
+        if (!user && !pass && new URL(config.DHIS2_BASE_URL).origin === base.origin) {
+            user = config.DHIS2_USERNAME;
+            pass = config.DHIS2_PASSWORD;
+        }
+        if (!user || !pass) return null;
+        return { base: base.href.replace(/\/+$/, ''), headers: {
+            Accept: 'application/json', Authorization: `Basic ${Buffer.from(`${user}:${pass}`).toString('base64')}`,
+        } };
+    } catch { return null; }
 }
 
-function numberOrNull(raw) {
-    if (typeof raw !== 'number' && !(typeof raw === 'string' && raw.trim())) return null;
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : null;
+function reportUrl(base, fields, period, ou) {
+    const query = new URLSearchParams([
+        ['dimension', `dx:${Object.keys(fields).join(';')}`], ['dimension', `pe:${period}`],
+        ['showHierarchy', 'false'], ['hierarchyMeta', 'false'], ['includeMetadataDetails', 'true'],
+        ['includeNumDen', 'true'], ['skipRounding', 'false'], ['completedOnly', 'false'],
+        ['outputIdScheme', 'UID'], ['filter', `ou:${ou}`],
+    ]);
+    return `${base}/analytics.json?${query}`;
 }
 
-function nutritionValues(results, selectedPeriod, ou, currentYear) {
-    const values = {};
-    const denominators = { optCount: new Set(), optCountV2: new Set() };
-    const matchesPeriod = value => value === selectedPeriod || (
-        selectedPeriod === String(currentYear) && value === 'THIS_YEAR'
-    );
+async function readJson(url, headers, label) {
+    for (let attempt = 1; ; attempt++) {
+        let response;
+        try {
+            response = await fetch(url, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+        } catch {
+            if (attempt === 3) throw new Error(`${label}: connection failed`);
+        }
+        if (response?.ok) {
+            try { return await response.json(); }
+            catch { throw new Error(`${label}: expected JSON`); }
+        }
+        if (response) {
+            const status = response.status;
+            await response.body?.cancel();
+            if (attempt === 3 || (status < 500 && status !== 409 && status !== 429)) {
+                throw new Error(`${label}: HTTP ${status}`);
+            }
+        }
+        await new Promise(resolve => setTimeout(resolve, attempt * 500));
+    }
+}
 
-    for (const { headers, rows } of results) {
-        const col = Object.fromEntries(headers.map(({ name }, i) => [name, i]));
-        if (['dx', 'pe', 'value'].some(key => col[key] == null)) throw new Error('Missing DHIS2 analytics columns');
+async function resolveSelectedOu(scope, code, { base, headers }) {
+    if (scope === 'region') return regionOuByCode(code);
+    const codes = [...new Set([code.padStart(10, '0'), String(Number(code))])];
+    const q = new URLSearchParams({ level: LEVELS[scope], filter: `code:in:[${codes.join(',')}]`, fields: 'id,name', paging: 'false' });
+    const lookup = await readJson(`${base}/organisationUnits.json?${q}`, headers, 'Location lookup');
+    const units = lookup?.organisationUnits;
+    if (!Array.isArray(units)) throw new Error('Invalid location lookup');
+    if (!units.length) return null;
+    if (units.length !== 1 || !units[0]?.id) throw new Error('Location lookup did not resolve to one unit');
+    return { scope, id: units[0].id, name: units[0].name || units[0].id };
+}
+
+function parseReport(data, fields, label) {
+    if (!Array.isArray(data?.headers) || !Array.isArray(data.rows)) throw new Error(`${label}: invalid analytics response`);
+    const col = Object.fromEntries(data.headers.map((h, i) => [h?.name, i]));
+    if (!['dx', 'pe', 'value'].every(k => Object.hasOwn(col, k))) throw new Error(`${label}: missing analytics columns`);
+    const lastRequired = Math.max(col.dx, col.pe, col.value);
+    if (data.rows.some(r => !Array.isArray(r) || r.length <= lastRequired)) throw new Error(`${label}: invalid analytics row`);
+    return { col, rows: data.rows, meta: data.metaData, fields };
+}
+
+function reportLocation(reports, selected) {
+    let ids = selected ? [selected.id] : [];
+    const names = new Map(), rowUnits = new Set();
+    for (const { meta, rows, col } of reports) {
+        const units = [...new Set((meta?.dimensions?.ou ?? []).filter(id => id && id !== USER_OU))].sort();
+        if (units.length) {
+            if (ids.length && (ids.length !== units.length || ids.some((id, i) => id !== units[i]))) {
+                throw new Error('Nutrition reports cover different organisation units');
+            }
+            ids = units;
+            for (const id of units) if (meta.items?.[id]?.name) names.set(id, meta.items[id].name);
+        }
+        if (col.ou !== undefined) for (const row of rows) if (row[col.ou]) rowUnits.add(row[col.ou]);
+    }
+    if (!ids.length) ids = [...rowUnits];
+    // The URLs request one aggregate, not a per-unit breakdown. Never combine separate prevalence rows across units.
+    if (ids.length > 1 && rowUnits.size) throw new Error('Expected aggregated nutrition reports for the assigned units');
+    if (selected) return { ...selected, name: names.get(selected.id) || selected.name };
+    return { scope: 'user', ...(ids.length === 1 ? { id: ids[0] } : {}),
+        name: ids.map(id => names.get(id) || id).join(', ') || 'Assigned organisation unit' };
+}
+
+function record(target, key, n) {
+    if (n === null) return;
+    if (Object.hasOwn(target, key) && target[key] !== n) throw new Error(`Conflicting observations for ${key}`);
+    target[key] = n;
+}
+
+function nutritionSnapshot(reports, ou, year, currentYear) {
+    const years = new Map();
+    for (const { rows, col, fields } of reports) {
         for (const row of rows) {
-            if (!matchesPeriod(row[col.pe]) || (col.ou != null && row[col.ou] !== ou)) continue;
-            const dx = row[col.dx];
+            const uid = row[col.dx];
+            if (!Object.hasOwn(fields, uid) || (col.ou !== undefined && ou.id && row[col.ou] !== ou.id)) continue;
+            const pe = row[col.pe] === 'THIS_YEAR' ? String(currentYear) : String(row[col.pe]);
+            if (!/^\d{4}$/.test(pe) || (year ? pe !== year : (+pe > currentYear || +pe < currentYear - 5))) continue;
             const value = numberOrNull(row[col.value]);
-            if (Object.hasOwn(COUNT_FIELDS, dx)) {
-                if (value != null) values[COUNT_FIELDS[dx]] = value;
-            } else if (Object.hasOwn(INDICATORS, dx)) {
-                const [count, pct, coverage] = INDICATORS[dx];
-                const num = numberOrNull(row[col.numerator]);
-                const den = numberOrNull(row[col.denominator]);
-                if (value != null) values[pct] = value;
-                // Prefer the dedicated count query. Indicator numerators remain
-                // a fallback for scopes where that data element is not reported.
-                if (num != null && values[count] == null) values[count] = num;
-                if (den != null) denominators[coverage].add(den);
+            const isRate = fields === INDICATORS;
+            const num = isRate ? numberOrNull(row[col.numerator]) : null;
+            const den = isRate ? numberOrNull(row[col.denominator]) : null;
+            if (value === null && num === null && den === null) continue;
+            if (!years.has(pe)) years.set(pe, {
+                direct: {}, numerators: {}, denominators: { optCount: new Set(), optCountV2: new Set() },
+            });
+            const state = years.get(pe);
+            if (isRate) {
+                const [count, pct, coverage] = fields[uid];
+                record(state.direct, pct, value); // Already a percentage; no scaling, clipping or reconstruction.
+                record(state.numerators, count, num);
+                if (den !== null) state.denominators[coverage].add(den);
+            } else {
+                record(state.direct, fields[uid], value);
             }
         }
     }
-    // The four indicators describe the same cohort; never sum or pick between
-    // conflicting denominators. Prefer the dedicated count query when present.
-    for (const [key, reported] of Object.entries(denominators)) {
-        if (values[key] == null && reported.size === 1) values[key] = [...reported][0];
-        else if (values[key] == null && reported.size > 1) delete values[key];
+    for (const period of [...years.keys()].sort().reverse()) {
+        const { direct, numerators, denominators } = years.get(period);
+        const values = { ...numerators, ...direct }; // Dedicated counts win, even when zero.
+        for (const [coverage, dens] of Object.entries(denominators)) {
+            if (values[coverage] === undefined && dens.size === 1) values[coverage] = [...dens][0];
+        }
+        if (Object.keys(values).length) return { period, values };
     }
-    return values;
+    return { period: null, values: {} };
 }
 
 export async function serveNutritionStatus(req, res, config) {
     const send = (status, body) => {
-        res.writeHead(status, {
-            'Content-Type': 'application/json',
-            'Cache-Control': status === 200 ? 'private, max-age=60' : 'no-store',
-        });
+        res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': status === 200 ? 'private, max-age=60' : 'no-store' });
         res.end(JSON.stringify(body));
     };
-
     if (req.method !== 'GET') {
         res.setHeader('Allow', 'GET');
         return send(405, { error: 'GET required' });
     }
-
     const params = new URL(req.url, 'http://localhost').searchParams;
-    const year = params.get('year');
+    const year = params.get('year'), scope = params.get('scope') || '', code = params.get('code') || '';
     const currentYear = new Date().getFullYear();
-    const period = year !== null ? year : 'THIS_YEAR';
     const validYear = year === null || (/^\d{4}$/.test(year) && +year >= 2022 && +year <= currentYear);
-
-    const scope = params.get('scope') || '';
-    const code = params.get('code') || '';
-    const validScope = Object.hasOwn(LEVELS, scope) && /^\d{9,10}$/.test(code);
-
-    if (!validYear || (scope && !validScope)) {
+    if (!validYear || (!scope && code) || (scope && (!Object.hasOwn(LEVELS, scope) || !/^\d{9,10}$/.test(code)))) {
         return send(400, { error: 'Invalid reporting year or PSGC filter' });
     }
-    if (!config.DHIS2_BASE_URL || !config.DHIS2_USERNAME || !config.DHIS2_PASSWORD) {
-        return send(503, { error: 'DHIS2 is not configured' });
-    }
-
-    const baseUrl = config.DHIS2_BASE_URL.replace(/\/+$/, '');
-    const auth = `Basic ${Buffer.from(`${config.DHIS2_USERNAME}:${config.DHIS2_PASSWORD}`).toString('base64')}`;
-    const headers = { Authorization: auth, Accept: 'application/json' };
-
-    // The DHIS2 gateway occasionally 409s on relative periods (backend
-    // round-robin); short backoff retries fix it.
-    async function readJson(url, { attempts = 5 } = {}) {
-        let last;
-        for (let i = 0; i < attempts; i++) {
-            try {
-                const response = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
-                const text = await response.text();
-                if (response.ok) return JSON.parse(text);
-                last = new Error(`DHIS2 ${url.split('?')[0].replace(baseUrl, '')} -> HTTP ${response.status}`);
-            } catch (e) {
-                last = e;
-            }
-            if (i < attempts - 1) await sleep(1000 * (i + 1));
-        }
-        throw last;
-    }
-
-    async function resolveOu() {
-        if (!scope) return { ...NATIONAL_OU, scope: 'national' };
-        if (scope === 'region') return regionOuByCode(code);
-        const level = LEVELS[scope];
-        const codes = [...new Set([code.padStart(10, '0'), String(Number(code))])];
-        const q = new URLSearchParams({
-            level: String(level),
-            filter: `code:in:[${codes.join(',')}]`,
-            fields: 'id,name',
-            paging: 'false',
-        });
-        const { organisationUnits } = await readJson(`${baseUrl}/organisationUnits.json?${q}`);
-        const ou = organisationUnits[0];
-        if (!ou) return null;
-        return { id: ou.id, name: ou.name, scope };
-    }
-
+    const conn = connection(config);
+    if (!conn) return send(503, { error: 'DHIS2 is not configured for Nutrition Status' });
     try {
-        const ou = await resolveOu();
-        if (!ou) {
-            return send(200, { source: 'dhis2', period: null, ou: null, values: {} });
-        }
-
-        const results = await Promise.all([
-            readJson(buildQuery(baseUrl, COUNT_FIELDS, ou.id, period, 'SUM')),
-            readJson(buildQuery(baseUrl, INDICATORS, ou.id, period)),
-        ]);
-        const yearLabel = year ?? String(currentYear);
-        const values = nutritionValues(results, yearLabel, ou.id, currentYear);
-        return send(200, { source: 'dhis2', period: Object.keys(values).length ? yearLabel : null, ou, values });
+        const selected = scope ? await resolveSelectedOu(scope, code, conn) : null;
+        if (scope && !selected) return send(200, { source: 'dhis2', period: null, ou: null, values: {} });
+        const reports = await Promise.all([COUNT_FIELDS, INDICATORS].map(async fields => {
+            const label = fields === COUNT_FIELDS ? 'Count report' : 'Prevalence report';
+            const url = reportUrl(conn.base, fields, year ?? ALL_YEARS, selected?.id ?? USER_OU);
+            return parseReport(await readJson(url, conn.headers, label), fields, label);
+        }));
+        const ou = reportLocation(reports, selected);
+        return send(200, { source: 'dhis2', ou, ...nutritionSnapshot(reports, ou, year, currentYear) });
     } catch (err) {
         console.warn('[DHIS2] nutrition-status unavailable:', err.message);
         return send(502, { error: 'DHIS2 analytics unavailable' });

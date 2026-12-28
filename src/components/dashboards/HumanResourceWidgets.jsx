@@ -1,12 +1,11 @@
+import { NO_DATA, displayNumber, isReported, sumReported } from '../../utils/dataAvailability';
 import React, { useState } from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement } from 'chart.js';
-import { Bar, Doughnut } from 'react-chartjs-2';
+import { Bar, Doughnut } from '../ReportedChart';
 import { useHumanResourceAnalytics } from '../../utils/useHumanResourceAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement);
 
-const displayNumber = value => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
-const zero = value => value == null ? 0 : value;
 
 // Trainings present in the DHIS2 pull: HSP PDE, CHW PDE, combined indicator.
 const TRAININGS = [
@@ -43,48 +42,40 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Workforce Summary</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const v = analytics.values;
-    const s = {
-        docs: zero(v.docs), nurses: zero(v.nurses), midwives: zero(v.midwives),
-        medtech: zero(v.medtech), pharma: zero(v.pharma), nutritionist: zero(v.nutritionist),
-        bhws: zero(v.bhws), totalStaff: zero(v.totalStaff),
-        permanent: zero(v.permanent), contractual: zero(v.contractual), doh: zero(v.doh),
-        population: zero(v.population),
-    };
-
     const staffChartData = {
         labels: ['Doctors', 'Nurses', 'Midwives', 'MedTech', 'Pharmacists', 'Nutritionists', 'BHWs'],
         datasets: [{
-            data: [s.docs, s.nurses, s.midwives, s.medtech, s.pharma, s.nutritionist, s.bhws],
+            data: [v.docs, v.nurses, v.midwives, v.medtech, v.pharma, v.nutritionist, v.bhws],
             backgroundColor: ['#e91e63', '#2196f3', '#9c27b0', '#8e24aa', '#ff9800', '#673ab7', '#4caf50']
         }]
     };
 
     const employmentDough = {
         labels: ['Permanent', 'Contractual', 'DOH/Other'],
-        datasets: [{ data: [s.permanent, s.contractual, s.doh], backgroundColor: ['#2ecc71', '#f39c12', '#e74c3c'] }]
+        datasets: [{ data: [v.permanent, v.contractual, v.doh], backgroundColor: ['#2ecc71', '#f39c12', '#e74c3c'] }]
     };
 
     const staffByStatusData = {
         labels: ['Docs', 'Nurses', 'Midwives', 'MedTech', 'Pharma', 'Nutri'],
         datasets: [
-            { label: 'Permanent', data: [zero(v.docsPerm), zero(v.nursesPerm), zero(v.midwivesPerm), zero(v.medtechPerm), zero(v.pharmaPerm), zero(v.nutritionistPerm)], backgroundColor: '#2ecc71' },
-            { label: 'Contractual', data: [zero(v.docsContractual), zero(v.nursesContractual), zero(v.midwivesContractual), zero(v.medtechContractual), zero(v.pharmaContractual), zero(v.nutritionistContractual)], backgroundColor: '#f39c12' },
-            { label: 'DOH/Other', data: [zero(v.docsDoh), zero(v.nursesDoh), zero(v.midwivesDoh), zero(v.medtechDoh), zero(v.pharmaDoh), zero(v.nutritionistDoh)], backgroundColor: '#e74c3c' }
+            { label: 'Permanent', data: [v.docsPerm, v.nursesPerm, v.midwivesPerm, v.medtechPerm, v.pharmaPerm, v.nutritionistPerm], backgroundColor: '#2ecc71' },
+            { label: 'Contractual', data: [v.docsContractual, v.nursesContractual, v.midwivesContractual, v.medtechContractual, v.pharmaContractual, v.nutritionistContractual], backgroundColor: '#f39c12' },
+            { label: 'DOH/Other', data: [v.docsDoh, v.nursesDoh, v.midwivesDoh, v.medtechDoh, v.pharmaDoh, v.nutritionistDoh], backgroundColor: '#e74c3c' }
         ]
     };
 
     const groupedTrainingData = {
         labels: TRAININGS.map(t => t.name),
         datasets: [
-            { label: 'HSP', data: TRAININGS.map(t => zero(v[t.hsp])), backgroundColor: '#4caf50' },
-            { label: 'CHW', data: TRAININGS.map(t => (t.chw ? zero(v[t.chw]) : 0)), backgroundColor: '#2196f3' }
+            { label: 'HSP', data: TRAININGS.map(t => v[t.hsp]), backgroundColor: '#4caf50' },
+            { label: 'CHW', data: TRAININGS.map(t => v[t.chw]), backgroundColor: '#2196f3' }
         ]
     };
 
@@ -96,9 +87,9 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
             labels: rows.map(t => t.name),
             datasets: [{
                 label: selectedFilter === 'hsp' ? 'HSP Trained' : selectedFilter === 'chw' ? 'CHW Trained' : 'Total Trained',
-                data: rows.map(t => selectedFilter === 'hsp' ? zero(v[t.hsp])
-                    : selectedFilter === 'chw' ? zero(v[t.chw])
-                    : (zero(v[t.hsp]) + (t.chw ? zero(v[t.chw]) : 0))),
+                data: rows.map(t => selectedFilter === 'hsp' ? v[t.hsp]
+                    : selectedFilter === 'chw' ? v[t.chw]
+                    : v[t.total] ?? sumReported(v[t.hsp], v[t.chw])),
                 backgroundColor: selectedFilter === 'all' ? rows.map(t => t.color) : '#FF6B6B'
             }]
         };
@@ -108,28 +99,28 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
         labels: LCE_TRAININGS.map(t => t.label),
         datasets: [{
             label: 'Leadership Trained',
-            data: LCE_TRAININGS.map(t => zero(v[t.key])),
+            data: LCE_TRAININGS.map(t => v[t.key]),
             backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40', '#C9CBCF', '#4D5360']
         }]
     };
 
     const chwTrainingStatus = {
         labels: ['Trained', 'Untrained'],
-        datasets: [{ data: [zero(v.chwTrained), zero(v.chwUntrained)], backgroundColor: ['#4caf50', '#ccc'] }]
+        datasets: [{ data: [v.chwTrained, v.chwUntrained], backgroundColor: ['#4caf50', '#ccc'] }]
     };
 
     const barOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } };
     const doughOptions = { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } };
 
     const staffCards = [
-        { title: 'Doctors', value: s.docs, color: '#e91e63' },
-        { title: 'Nurses', value: s.nurses, color: '#2196f3' },
-        { title: 'Midwives', value: s.midwives, color: '#9c27b0' },
-        { title: 'MedTech', value: s.medtech, color: '#8e24aa' },
-        { title: 'Pharmacists', value: s.pharma, color: '#ff9800' },
-        { title: 'Nutritionists', value: s.nutritionist, color: '#673ab7' },
-        { title: 'BHWs', value: s.bhws, color: '#4caf50' },
-        { title: 'Total Staff', value: s.totalStaff, color: '#3498db' },
+        { title: 'Doctors', value: v.docs, color: '#e91e63' },
+        { title: 'Nurses', value: v.nurses, color: '#2196f3' },
+        { title: 'Midwives', value: v.midwives, color: '#9c27b0' },
+        { title: 'MedTech', value: v.medtech, color: '#8e24aa' },
+        { title: 'Pharmacists', value: v.pharma, color: '#ff9800' },
+        { title: 'Nutritionists', value: v.nutritionist, color: '#673ab7' },
+        { title: 'BHWs', value: v.bhws, color: '#4caf50' },
+        { title: 'Total Staff', value: v.totalStaff, color: '#3498db' },
     ];
 
     return (
@@ -147,10 +138,10 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
                     <h4 style={{ fontSize: '1rem', marginBottom: '1rem' }}>Training Metrics (Total Trained)</h4>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
                         {TRAININGS.filter(t => t.total).map(t => (
-                            <TrainingItem key={t.name} label={`${t.name} Trained`} value={zero(v[t.total])} />
+                            <TrainingItem key={t.name} label={`${t.name} Trained`} value={v[t.total]} />
                         ))}
-                        <TrainingItem label="UHC Primary Care Trained (HSP)" value={zero(v.uhcpcwHsp)} />
-                        <TrainingItem label="Health & Nutrition Governance" value={zero(v.governanceTotal)} highlight />
+                        <TrainingItem label="UHC Primary Care Trained (HSP)" value={v.uhcpcwHsp} />
+                        <TrainingItem label="Health & Nutrition Governance" value={v.governanceTotal} highlight />
                     </div>
                 </div>
 
@@ -224,14 +215,14 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
             <div style={{ background: '#f0f7ff', padding: '1.5rem', borderRadius: '12px', marginTop: '1.5rem', border: '2px solid #4ECDC4' }}>
                 <h4 style={{ margin: '0 0 1rem 0', color: '#0066cc' }}>Health & Nutrition Governance Training Summary</h4>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
-                    <GovernanceCard title="LCE/Leaders Trained" count={zero(v.governanceTotal)} subtitle="Health and Nutrition Governance" icon="👥" />
-                    <GovernanceCard title="HSP Trained (HLGP)" count={zero(v.lceHlgp)} subtitle="Health Leadership Governance Program" icon="🏥" />
+                    <GovernanceCard title="LCE/Leaders Trained" count={v.governanceTotal} subtitle="Health and Nutrition Governance" icon="👥" />
+                    <GovernanceCard title="HSP Trained (HLGP)" count={v.lceHlgp} subtitle="Health Leadership Governance Program" icon="🏥" />
                 </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', marginTop: '1.25rem' }}>
-                <RatioCard title="HSP per 1,000 pop" value={v.hspPer1000} sub={s.population > 0 ? `Pop: ${displayNumber(s.population)}` : 'Pop missing'} />
-                <RatioCard title="BHW per 1,000 pop" value={v.bhwPer1000} sub={s.population > 0 ? `BHWs: ${displayNumber(s.bhws)}` : ''} />
+                <RatioCard title="HSP per 1,000 pop" value={v.hspPer1000} sub={isReported(v.population) ? `Pop: ${displayNumber(v.population)}` : ''} />
+                <RatioCard title="BHW per 1,000 pop" value={v.bhwPer1000} sub={v.population > 0 ? `BHWs: ${displayNumber(v.bhws)}` : ''} />
             </div>
         </div>
     );
@@ -240,7 +231,7 @@ const HumanResourceWidgets = ({ filters = {}, offlineMode }) => {
 const StaffCard = ({ title, count, color }) => (
     <div style={{ background: '#f9f9f9', borderRadius: '8px', padding: '1rem', textAlign: 'center', borderLeft: `4px solid ${color}`, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}>
         <h4 style={{ fontSize: '0.8rem', color: '#636e72', margin: 0 }}>{title}</h4>
-        <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#2d3436' }}>{count.toLocaleString()}</div>
+        <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#2d3436' }}>{displayNumber(count)}</div>
     </div>
 );
 
@@ -254,7 +245,7 @@ const ChartCard = ({ title, children }) => (
 const RatioCard = ({ title, value, sub }) => (
     <div style={{ padding: '1rem', borderRadius: 8, background: '#fff', boxShadow: '0 1px 2px rgba(0,0,0,0.04)', border: '1px solid #f0f0f0' }}>
         <h5 style={{ margin: 0, color: '#666', fontSize: '0.85rem' }}>{title}</h5>
-        <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{value ?? 'N/A'}</div>
+        <div style={{ fontSize: '1.5rem', fontWeight: 700 }}>{displayNumber(value)}</div>
         {sub && <div style={{ color: '#999', fontSize: '0.75rem', marginTop: '0.25rem' }}>{sub}</div>}
     </div>
 );
@@ -262,7 +253,7 @@ const RatioCard = ({ title, value, sub }) => (
 const TrainingItem = ({ label, value, highlight }) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', padding: '0.75rem 0', borderBottom: '1px solid #eee', background: highlight ? '#fffde7' : 'transparent' }}>
         <span style={{ fontWeight: highlight ? 600 : 400 }}>{label}</span>
-        <span style={{ fontWeight: 700, color: highlight ? '#f57f17' : '#2d3436' }}>{value}</span>
+        <span style={{ fontWeight: 700, color: highlight ? '#f57f17' : '#2d3436' }}>{displayNumber(value)}</span>
     </div>
 );
 
@@ -270,7 +261,7 @@ const GovernanceCard = ({ title, count, subtitle, icon }) => (
     <div style={{ background: '#fff', padding: '1.5rem', borderRadius: '8px', border: '2px solid #4ECDC4', textAlign: 'center' }}>
         <div style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>{icon}</div>
         <h5 style={{ margin: 0, color: '#0066cc', fontSize: '1rem' }}>{title}</h5>
-        <div style={{ fontSize: '2rem', fontWeight: 700, color: '#4ECDC4', margin: '0.5rem 0' }}>{count.toLocaleString()}</div>
+        <div style={{ fontSize: '2rem', fontWeight: 700, color: '#4ECDC4', margin: '0.5rem 0' }}>{displayNumber(count)}</div>
         <p style={{ fontSize: '0.85rem', color: '#666', margin: 0 }}>{subtitle}</p>
     </div>
 );

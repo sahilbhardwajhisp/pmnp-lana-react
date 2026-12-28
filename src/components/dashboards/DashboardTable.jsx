@@ -1,3 +1,4 @@
+import { NO_DATA } from '../../utils/dataAvailability';
 import React, { useState, useEffect } from 'react'; // For pagination state
 import { getNestedValue } from '../../utils/helpers';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
@@ -17,7 +18,7 @@ const DashboardTable = ({ config, data }) => {
     //                 </tr>
     //             ))}
     //             {data.length === 0 && (
-    //                 <tr><td colSpan={headers.length} className="no-data" style={{ padding: '2rem', textAlign: 'center' }}>No records found</td></tr>
+    //                 <tr><td colSpan={headers.length} className="no-data" style={{ padding: '2rem', textAlign: 'center' }}>{NO_DATA}</td></tr>
     //             )}
     //         </tbody>
     //     </table>
@@ -70,7 +71,7 @@ const DashboardTable = ({ config, data }) => {
                         {data.length === 0 && (
                             <tr>
                                 <td colSpan={headers.length} className="text-center p-12 text-gray-400 italic">
-                                    No records found
+                                    {NO_DATA}
                                 </td>
                             </tr>
                         )}

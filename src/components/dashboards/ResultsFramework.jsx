@@ -1,3 +1,4 @@
+import { NO_DATA, displayNumber, displayPercent, isReported } from '../../utils/dataAvailability';
 import React, { useMemo } from 'react';
 import { PieChart, Pie, Cell, Label } from 'recharts';
 import { useResultsFrameworkAnalytics } from '../../utils/useResultsFrameworkAnalytics';
@@ -45,7 +46,7 @@ const INDICATOR_DESCRIPTIONS = {
  * descriptions and target badge are kept as-is.
  */
 const GaugeChart = ({ title, value, target, description, numerator, denominator }) => {
-    const hasData = value != null;
+    const hasData = isReported(value);
     const clamped = hasData ? Math.max(0, Math.min(value, 100)) : 0;
     const percentOfTarget = target > 0 ? (clamped / target) * 100 : 0;
 
@@ -92,33 +93,30 @@ const GaugeChart = ({ title, value, target, description, numerator, denominator 
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', height: '100px', overflow: 'hidden', marginTop: '-20px' }}>
-                <PieChart width={200} height={100}>
+                {hasData ? <PieChart width={200} height={100}>
                     <Pie
                         data={chartData} cx="50%" cy="100%" startAngle={180} endAngle={0}
                         innerRadius="70%" outerRadius="100%" dataKey="value" stroke="none"
                     >
                         <Cell fill={statusColor} />
                         <Cell fill="#f3f4f6" />
-                        <Label value={hasData ? `${value.toFixed(1)}%` : 'No data'} position="center" dy={-10}
+                        <Label value={displayPercent(value, 1)} position="center" dy={-10}
                             style={{ fontSize: hasData ? '.95rem' : '.8rem', fontWeight: '900', fill: hasData ? '#1f2937' : '#9ca3af' }}
                         />
                     </Pie>
-                </PieChart>
+                </PieChart> : <p className="chart-status">{NO_DATA}</p>}
             </div>
 
             {/* Numerator / Denominator Display */}
-            <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px dashed #f3f4f6', fontSize: '0.7rem', color: '#6b7280' }}>
-                {numerator != null || denominator != null ? (
-                    <>
-                        <strong>{(numerator ?? 0).toLocaleString()}</strong>
-                        {numerator != null && denominator != null
-                            ? <> / <strong>{denominator.toLocaleString()}</strong></>
-                            : <span> (count)</span>}
-                    </>
-                ) : (
-                    <span style={{ fontStyle: 'italic' }}>No DHIS2 figures recorded</span>
-                )}
-            </div>
+            {(numerator != null || denominator != null) && (
+                <div style={{ marginTop: 'auto', paddingTop: '8px', borderTop: '1px dashed #f3f4f6', fontSize: '0.7rem', color: '#6b7280' }}>
+                    {numerator != null && denominator != null
+                        ? <><strong>{displayNumber(numerator)}</strong> / <strong>{displayNumber(denominator)}</strong></>
+                        : numerator != null
+                            ? <><strong>{displayNumber(numerator)}</strong> (count)</>
+                            : <>Denominator: <strong>{displayNumber(denominator)}</strong></>}
+                </div>
+            )}
         </div>
     );
 };
@@ -173,14 +171,17 @@ const ResultsFramework = ({ filters = {}, offlineMode }) => {
         return out;
     }, [analytics.values, filters.region]);
 
-    // DHIS2-only: no figures for this selection -> empty state (no GSheet fallback).
-    if (!analytics.values) {
+    // Only indicators visible for the selected region count, not their configured targets.
+    const hasVisibleFigure = Object.values(clusters).some(indicators => indicators.some(
+        g => [g.value, g.numerator, g.denominator].some(isReported)
+    ));
+    if (!hasVisibleFigure) {
         return (
             <div style={{ padding: '20px', backgroundColor: '#f9fafb' }}>
                 <div className="key-figures-panel">
                     <h3>Results Framework</h3>
                     <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                        {analytics.message || 'No DHIS2 figures for this selection.'}
+                        {analytics.values ? NO_DATA : analytics.message || NO_DATA}
                     </p>
                 </div>
             </div>

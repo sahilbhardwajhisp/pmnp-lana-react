@@ -848,6 +848,22 @@ a {
     display: none;
 }
 
+/* Use the chart's existing space for an empty message or a list of reported zeros. */
+.reported-chart-fallback {
+    height: 100%;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+.reported-chart-fallback > :first-child { margin-top: auto; }
+.reported-chart-fallback > :last-child { margin-bottom: auto; }
+.reported-chart-fallback ul { padding: 0; list-style: none; line-height: 1.55; }
+.chart-status { margin: 0; padding: 0.75rem 0; color: var(--text-light); text-align: center; }
+
 /* No Data State */
 .no-data {
     color: #999;

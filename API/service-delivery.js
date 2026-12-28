@@ -28,6 +28,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull, sumReported } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -195,10 +196,8 @@ export async function serveServiceDelivery(req, res, config) {
         const values = {};
         const put = (payload, map) => {
             for (const row of payload.rows || []) {
-                const raw = row[3];
-                if (raw === '' || raw == null) continue;
-                const n = Number(raw);
-                if (!Number.isFinite(n)) continue;
+                const n = numberOrNull(row[3]);
+                if (n == null) continue;
                 const field = map[row[0]];
                 if (field) values[field] = n;
             }
@@ -208,8 +207,7 @@ export async function serveServiceDelivery(req, res, config) {
 
         const hasAny = Object.keys(values).length > 0;
         if (hasAny) {
-            const z = (k) => (values[k] ?? 0);
-            values.pop6_23 = z('pop611m') + z('pop1223m');
+            values.pop6_23 = sumReported(values.pop611m, values.pop1223m);
         }
 
         const periodLabel = hasAny ? (period === 'THIS_YEAR' ? String(currentYear) : period) : null;
