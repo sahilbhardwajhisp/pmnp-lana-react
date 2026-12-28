@@ -29,6 +29,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull, sumReported } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -221,10 +222,8 @@ export async function serveNutritionSpecific(req, res, config) {
         const values = {};
         const put = (payload, map) => {
             for (const row of payload.rows || []) {
-                const raw = row[3];
-                if (raw === '' || raw == null) continue;
-                const n = Number(raw);
-                if (!Number.isFinite(n)) continue;
+                const n = numberOrNull(row[3]);
+                if (n == null) continue;
                 const field = map[row[0]];
                 if (field) values[field] = n;
             }
@@ -234,16 +233,15 @@ export async function serveNutritionSpecific(req, res, config) {
 
         const hasAny = Object.keys(values).length > 0;
         if (hasAny) {
-            const z = (k) => (values[k] ?? 0);
             // Widget-consistent derived values (same formulas as before,
             // now DHIS2-fed)
-            values.lbw_den = values.live_births ?? 0;
-            values.mnp_num = z('mnp_6_11') + z('mnp_12_23');
-            values.vita_num = z('vitA_6_11') + z('vitA_12_59');
-            values.totalVitADiarrhea = z('vitA_diarrhea_6_11') + z('vitA_diarrhea_12_59');
-            values.pop6_23 = z('pop611m') + z('pop1223m');
-            values.sam_id = z('sam_adm');
-            values.mam_id = z('mam_adm');
+            values.lbw_den = values.live_births ?? null;
+            values.mnp_num = sumReported(values.mnp_6_11, values.mnp_12_23);
+            values.vita_num = sumReported(values.vitA_6_11, values.vitA_12_59);
+            values.totalVitADiarrhea = sumReported(values.vitA_diarrhea_6_11, values.vitA_diarrhea_12_59);
+            values.pop6_23 = sumReported(values.pop611m, values.pop1223m);
+            values.sam_id = values.sam_adm ?? null;
+            values.mam_id = values.mam_adm ?? null;
         }
 
         const periodLabel = hasAny ? (period === 'THIS_YEAR' ? String(currentYear) : period) : null;

@@ -26,6 +26,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -150,17 +151,15 @@ export async function serveFinancing(req, res, config) {
 
         const values = {};
         for (const row of sumPayload.rows || []) {
-            const raw = row[3];
-            if (raw === '' || raw == null) continue;
-            const n = Number(raw);
-            if (!Number.isFinite(n)) continue;
+            const n = numberOrNull(row[3]);
+            if (n == null) continue;
             const field = SUM_FIELDS[row[0]];
             if (field) values[field] = n;
         }
         // COUNT over the 3 PDEs: each row is "how many org units reported".
         // All three track the same reporters, so the max is the presence count.
         const reporters = (countPayload.rows || [])
-            .map((row) => Number(row[3]))
+            .map((row) => numberOrNull(row[3]))
             .filter((n) => Number.isFinite(n));
         if (reporters.length) values.reportingLguCount = Math.max(...reporters);
 
@@ -168,8 +167,10 @@ export async function serveFinancing(req, res, config) {
         if (hasAny) {
             // Widget-consistent derived figures (fall back to the DHIS2
             // indicators only when the PDEs are absent).
-            if (values.totalAip > 0) {
+            if (values.totalAip > 0 && values.totalExpended != null) {
                 values.utilizationRate = +((values.totalExpended / values.totalAip) * 100).toFixed(1);
+            } else if ((values.totalAip == null || values.totalExpended == null) && values.utilizationRateIndicator != null) {
+                values.utilizationRate = values.utilizationRateIndicator;
             }
             if (values.totalAip != null && values.totalExpended != null) {
                 values.remainingObligation = values.remainingObligation ?? Math.max(0, values.totalAip - values.totalExpended);

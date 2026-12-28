@@ -1,9 +1,10 @@
+import { NO_DATA, displayPercent, isReported } from '../../utils/dataAvailability';
 import React from 'react';
 import {
   Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip,
   Legend, ArcElement, PointElement, LineElement, RadialLinearScale
 } from 'chart.js';
-import { Bar, Doughnut, Pie, PolarArea } from 'react-chartjs-2';
+import { Bar, Doughnut, Pie, PolarArea } from '../ReportedChart';
 import { useEquipmentSuppliesAnalytics } from '../../utils/useEquipmentSuppliesAnalytics';
 
 ChartJS.register(
@@ -11,8 +12,6 @@ ChartJS.register(
   Legend, ArcElement, PointElement, LineElement, RadialLinearScale
 );
 
-const zero = (v) => (v == null ? 0 : v);
-const pctFmt = (v) => (v == null ? '—' : `${Number(v).toFixed(1)}%`);
 
 /**
  * Equipment & Supplies dashboard — DHIS2-only.
@@ -31,7 +30,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
       <div className="key-figures-panel">
         <h3>Equipment and Supplies Monitoring</h3>
         <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-          {analytics.message || 'No DHIS2 figures for this selection.'}
+          {analytics.message || NO_DATA}
         </p>
       </div>
     );
@@ -51,22 +50,22 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
   //     Keeps the ODK 6-row chart; maps the six DHIS2 equipment PDEs to the
   //     six ODK labels. All six have a DHIS2 source, so none is left empty.
   const equipmentRows = [
-    { label: 'Hanging Scales', qty: zero(s.eqHangingScales) },
-    { label: 'Digital Scales', qty: zero(s.eqDigitalScales) },
-    { label: 'Adult Scales', qty: 0 }, // no DHIS2 source in the provided URLs -> shown empty
-    { label: 'Adult Ht Boards', qty: zero(s.eqHeightBoards) },
-    { label: 'Child Ht Boards', qty: zero(s.eqLengthBoards) },
-    { label: 'Adult MUAC', qty: zero(s.eqAdultMuac) },
-    { label: 'Child MUAC', qty: zero(s.eqChildMuac) },
+    { label: 'Hanging Scales', qty: s.eqHangingScales },
+    { label: 'Digital Scales', qty: s.eqDigitalScales },
+    { label: 'Adult Scales', qty: null }, // no DHIS2 source in the provided URLs -> shown empty
+    { label: 'Adult Ht Boards', qty: s.eqHeightBoards },
+    { label: 'Child Ht Boards', qty: s.eqLengthBoards },
+    { label: 'Adult MUAC', qty: s.eqAdultMuac },
+    { label: 'Child MUAC', qty: s.eqChildMuac },
   ];
 
   // --- Calibration frequency (DHIS2 PIND counts) ---
   const calibFreq = [
-    { label: '6 Months', value: zero(s.calib6mo) },
-    { label: 'Yearly', value: zero(s.calibYearly) },
-    { label: '3 Years', value: zero(s.calib3yr) },
-    { label: '5 Years', value: zero(s.calib5yr) },
-  ].filter((d) => d.value > 0);
+    { label: '6 Months', value: s.calib6mo },
+    { label: 'Yearly', value: s.calibYearly },
+    { label: '3 Years', value: s.calib3yr },
+    { label: '5 Years', value: s.calib5yr },
+  ].filter((d) => isReported(d.value));
 
   // --- Commodity inventory (% facilities with stock; DHIS2 AVERAGE %) ---
   const commodityRows = [
@@ -83,12 +82,12 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
 
   // --- Job aid availability (DHIS2 PDE unit totals) ---
   const jobAidRows = [
-    { label: 'CGS Tables', value: zero(s.jaidCgs) },
-    { label: 'Weight Charts', value: zero(s.jaidWtCharts) },
-    { label: 'Pregnancy Booklets', value: zero(s.jaidPregnancy) },
-    { label: 'IYCF Cards', value: zero(s.jaidIycf) },
-    { label: 'Pinggang Pinoy', value: zero(s.jaidPinggang) },
-    { label: 'Nutri Guidelines', value: zero(s.jaidNutriGuidelines) },
+    { label: 'CGS Tables', value: s.jaidCgs },
+    { label: 'Weight Charts', value: s.jaidWtCharts },
+    { label: 'Pregnancy Booklets', value: s.jaidPregnancy },
+    { label: 'IYCF Cards', value: s.jaidIycf },
+    { label: 'Pinggang Pinoy', value: s.jaidPinggang },
+    { label: 'Nutri Guidelines', value: s.jaidNutriGuidelines },
   ];
 
   // --- Stock-out resolution strategies: keep the ODK 3 buckets, mapped to
@@ -156,7 +155,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
                 options={{ maintainAspectRatio: false }}
               />
             ) : (
-              <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af', fontSize: '0.85rem' }}>No calibration data recorded</div>
+              <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#9ca3af', fontSize: '0.85rem' }}>{NO_DATA}</div>
             )}
           </div>
         </div>
@@ -170,7 +169,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
             <Bar
               data={{
                 labels: commodityRows.map((i) => i.label),
-                datasets: [{ label: 'Coverage %', data: commodityRows.map((i) => (i.value == null ? 0 : Number(i.value))), backgroundColor: '#0984e3' }],
+                datasets: [{ label: 'Coverage %', data: commodityRows.map((i) => i.value), backgroundColor: '#0984e3' }],
               }}
               options={{ indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } } }}
             />
@@ -203,7 +202,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
         <h4 style={{ margin: '0 0 20px 0', textAlign: 'center' }}>Stock-out Resolution Strategies (By Category)</h4>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
           {['anthro', 'supp', 'jaid'].map((cat) => {
-            const entries = mitigation[cat].filter((e) => zero(e.value) > 0);
+            const entries = mitigation[cat].filter((e) => isReported(e.value));
             return (
               <div key={cat} style={{ background: '#f1f2f6', padding: '15px', borderRadius: '8px' }}>
                 <div style={{
@@ -214,7 +213,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
                   {categoryLabels[cat]}
                 </div>
                 {entries.length === 0 ? (
-                  <div style={{ fontSize: '0.75rem', color: '#b2bec3', fontStyle: 'italic' }}>No resolutions recorded</div>
+                  <div style={{ fontSize: '0.75rem', color: '#b2bec3', fontStyle: 'italic' }}>{NO_DATA}</div>
                 ) : (
                   entries.map((e) => (
                     <div key={e.label} style={{
@@ -222,7 +221,7 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
                       padding: '6px 0', fontSize: '0.8rem', borderBottom: '1px solid #dfe6e9',
                     }}>
                       <span>{e.label}</span>
-                      <span style={{ fontWeight: 'bold', color: '#0984e3' }}>{zero(e.value)}</span>
+                      <span style={{ fontWeight: 'bold', color: '#0984e3' }}>{e.value}</span>
                     </div>
                   ))
                 )}
@@ -237,12 +236,12 @@ const EquipmentSupplyWidgets = ({ filters = {}, offlineMode }) => {
 
 const ComplianceCard = ({ title, pct, color }) => {
   const p = pct == null ? null : Number(pct);
-  const yes = p == null ? 0 : p;
-  const no = p == null ? 0 : Math.max(0, 100 - p);
+  const yes = p;
+  const no = p == null ? null : Math.max(0, 100 - p);
   return (
     <div style={{ background: '#fff', padding: '15px', borderRadius: '12px', textAlign: 'center', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
       <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#636e72', marginBottom: '10px' }}>{title.toUpperCase()}</div>
-      <div style={{ height: '80px' }}>
+      {p != null && <div style={{ height: '80px' }}>
         <Pie
           data={{
             labels: ['Covered', 'Not Covered'],
@@ -250,8 +249,8 @@ const ComplianceCard = ({ title, pct, color }) => {
           }}
           options={{ maintainAspectRatio: false, plugins: { legend: { display: false } } }}
         />
-      </div>
-      <div style={{ marginTop: '10px', fontSize: '0.9rem', fontWeight: 'bold', color }}>{pctFmt(p)}</div>
+      </div>}
+      <div style={{ marginTop: '10px', fontSize: '0.9rem', fontWeight: 'bold', color }}>{displayPercent(p, 1)}</div>
     </div>
   );
 };

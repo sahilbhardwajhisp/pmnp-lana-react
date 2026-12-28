@@ -1,10 +1,10 @@
+import { NO_DATA, displayNumber, displayPercent, sumReported, sharePercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { useNutritionSpecificAnalytics } from '../../utils/useNutritionSpecificAnalytics';
 
-const zero = value => value == null ? 0 : value;
 // Prefer the DHIS2 indicator when present; otherwise the widget-consistent
 // share (num / den * 100), same math as the original ODK version.
-const pctOf = (indicator, num, den) => indicator != null ? Math.round(indicator) : (den > 0 ? Math.round((zero(num) / den) * 100) : 0);
+const pctOf = (indicator, num, den) => indicator ?? sharePercent(num, den);
 
 const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
     const analytics = useNutritionSpecificAnalytics(filters, offlineMode);
@@ -18,17 +18,17 @@ const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
                     <h2>Overview of Nutrition-Specific Services</h2>
                 </div>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
     }
 
     const s = analytics.values;
-    const totalMNP = s.mnp_num ?? (zero(s.mnp_6_11) + zero(s.mnp_12_23));
-    const totalVitA = s.vita_num ?? (zero(s.vitA_6_11) + zero(s.vitA_12_59));
-    const totalVitADiarrhea = s.totalVitADiarrhea ?? (zero(s.vitA_diarrhea_6_11) + zero(s.vitA_diarrhea_12_59));
-    const pop6_23 = s.pop6_23 ?? (zero(s.pop611m) + zero(s.pop1223m));
+    const totalMNP = s.mnp_num ?? sumReported(s.mnp_6_11, s.mnp_12_23);
+    const totalVitA = s.vita_num ?? sumReported(s.vitA_6_11, s.vitA_12_59);
+    const totalVitADiarrhea = s.totalVitADiarrhea ?? sumReported(s.vitA_diarrhea_6_11, s.vitA_diarrhea_12_59);
+    const pop6_23 = s.pop6_23 ?? sumReported(s.pop611m, s.pop1223m);
 
     return (
         <div className="main-content">
@@ -72,15 +72,15 @@ const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
                     <h4 style={{ borderBottom: '2px solid #4caf50', paddingBottom: '0.5rem' }}>Infant & Child Health</h4>
                     <MultiSegmentProgress
                         label="Deliveries Summary"
-                        max={zero(s.live_births) + zero(s.fetal_deaths)}
+                        max={sumReported(s.live_births, s.fetal_deaths)}
                         segments={[
                             { label: 'Full Term', value: s.fullterm, color: '#2e7d32' },
                             { label: 'Pre-term', value: s.preterm, color: '#4caf50' },
                             { label: 'Fetal Deaths', value: s.fetal_deaths, color: '#f44336' },
                         ]}
                     />
-                    <ProgressItem label="Low Birth Weight" value={zero(s.lbw_num)} max={zero(s.lbw_den)} type="infant" />
-                    <ProgressItem label="Fully Immunized" value={zero(s.fic_num)} max={zero(s.pop_00_12mos)} type="infant" />
+                    <ProgressItem label="Low Birth Weight" value={s.lbw_num} max={s.lbw_den} type="infant" />
+                    <ProgressItem label="Fully Immunized" value={s.fic_num} max={s.pop_00_12mos} type="infant" />
 
                     <h4 style={{ borderBottom: '1px solid #eee', paddingBottom: '8px', marginBottom: '15px' }}>Supplementation Coverage</h4>
 
@@ -113,7 +113,7 @@ const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
 
                     <MultiSegmentProgress
                         label="Severe Acute Malnutrition Cases"
-                        max={zero(s.sam_id)}
+                        max={s.sam_id}
                         segments={[
                             { label: 'Admitted', value: s.sam_adm, color: '#4caf50' },
                             { label: 'Cured', value: s.sam_cured, color: '#42a5f5' },
@@ -125,7 +125,7 @@ const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
 
                     <MultiSegmentProgress
                         label="Moderate Acute Malnutrition Cases"
-                        max={zero(s.mam_id)}
+                        max={s.mam_id}
                         segments={[
                             { label: 'Admitted', value: s.mam_adm, color: '#4caf50' },
                             { label: 'Cured', value: s.mam_cured, color: '#42a5f5' },
@@ -142,20 +142,20 @@ const NutritionSpecificWidget = ({ filters = {}, offlineMode }) => {
 
 const ServiceCard = ({ label, value, type, percentage }) => (
     <div className={`service-card ${type}`} style={{ padding: '1.25rem', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        {percentage !== undefined && (
+        {percentage != null && (
             <div className="coverage-perc" style={{ position: 'absolute', top: '10px', right: '10px' }}>
-                {percentage}%
+                {displayPercent(percentage, 0)}
             </div>
         )}
         <div className="service-label" style={{ fontSize: '0.65rem', padding: '0 1.3rem 0 0' }}>{label}</div>
         <div className="service-value" style={{ fontSize: '1.2rem', padding: '0 1.3rem 0 0' }}>
-            {(value || 0).toLocaleString()}
+            {displayNumber(value)}
         </div>
     </div>
 );
 
 const ProgressItem = ({ label, value, max, type }) => {
-    const percentage = max > 0 ? (value / max) * 100 : 0;
+    const percentage = sharePercent(value, max);
     let fillColor = 'linear-gradient(90deg, #8fbc8f 0%, #6b8e6b 100%)';
     if (type === 'Low Birth Weight') fillColor = 'linear-gradient(90deg, #f48fb1 0%, #e91e63 100%)';
     if (type === 'Fully Immunized') fillColor = 'linear-gradient(90deg, #90caf9 0%, #2196f3 100%)';
@@ -165,16 +165,16 @@ const ProgressItem = ({ label, value, max, type }) => {
             <div className="progress-label" style={{ fontSize: '0.8rem', marginBottom: '0.3rem', color: '#2d3436' }}>{label}</div>
             <div className="progress-bar-container" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <div className="progress-bar" style={{ flex: 1, height: '18px', background: '#e0e0e0', borderRadius: '4px', overflow: 'hidden' }}>
-                    <div className="progress-fill" style={{ height: '100%', borderRadius: '4px', width: `${percentage}%`, background: fillColor, transition: 'width 0.5s ease' }}></div>
+                    <div className="progress-fill" style={{ height: '100%', borderRadius: '4px', width: `${percentage ?? 0}%`, background: fillColor, transition: 'width 0.5s ease' }}></div>
                 </div>
-                <span className="progress-value" style={{ fontSize: '0.85rem', fontWeight: 600, minWidth: '50px', textAlign: 'right' }}>{value.toLocaleString()}</span>
+                <span className="progress-value" style={{ fontSize: '0.85rem', fontWeight: 600, minWidth: '50px', textAlign: 'right' }}>{displayNumber(value)}</span>
             </div>
         </div>
     );
 };
 
 const MultiSegmentProgress = ({ label, segments = [], max }) => {
-    const totalValue = segments.reduce((sum, s) => sum + (Number(s.value) || 0), 0);
+    const totalValue = sumReported(...segments.map(s => s.value));
 
     return (
         <div className="progress-item multi" style={{ marginBottom: '1.5rem' }}>
@@ -185,7 +185,7 @@ const MultiSegmentProgress = ({ label, segments = [], max }) => {
                     display: 'flex', flex: 1, background: '#eee', height: '18px', borderRadius: '4px', overflow: 'hidden'
                 }}>
                     {segments.map((seg, idx) => {
-                        const widthPct = max > 0 ? (Number(seg.value) / max) * 100 : 0;
+                        const widthPct = sharePercent(seg.value, max) ?? 0;
                         return (
                             <div
                                 key={idx}
@@ -200,13 +200,13 @@ const MultiSegmentProgress = ({ label, segments = [], max }) => {
                     })}
                 </div>
                 <span className="progress-value" style={{ minWidth: '70px', textAlign: 'right', fontWeight: 'bold', fontSize: '0.75rem' }}>
-                    {totalValue.toLocaleString()}
+                    {displayNumber(totalValue)}
                 </span>
             </div>
 
             <div className="progress-legend" style={{ display: 'flex', gap: '8px', marginTop: '6px', flexWrap: 'wrap' }}>
                 {segments.map((seg, idx) => {
-                    const segmentPerc = totalValue > 0 ? (((Number(seg.value) || 0) / totalValue) * 100).toFixed(1) : 0;
+                    const segmentPerc = sharePercent(seg.value, totalValue);
                     return (
                         <div key={idx} style={{
                             display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.65rem',
@@ -214,7 +214,7 @@ const MultiSegmentProgress = ({ label, segments = [], max }) => {
                         }}>
                             <i style={{ width: '6px', height: '6px', background: seg.color, borderRadius: '50%', display: 'inline-block' }}></i>
                             <span style={{ color: '#444' }}>
-                                {seg.label}: <strong>{(Number(seg.value) || 0).toLocaleString()}</strong> ({segmentPerc}%)
+                                {seg.label}: <strong>{displayNumber(seg.value)}</strong>{segmentPerc != null && ` (${displayPercent(segmentPerc, 1)})`}
                             </span>
                         </div>
                     );

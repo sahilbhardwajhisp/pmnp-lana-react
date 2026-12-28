@@ -28,6 +28,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -197,10 +198,8 @@ export async function serveNutritionSensitive(req, res, config) {
         const values = {};
         const put = (payload, map) => {
             for (const row of payload.rows || []) {
-                const raw = row[3];
-                if (raw === '' || raw == null) continue;
-                const n = Number(raw);
-                if (!Number.isFinite(n)) continue;
+                const n = numberOrNull(row[3]);
+                if (n == null) continue;
                 const field = map[row[0]];
                 if (field) values[field] = n;
             }
@@ -210,11 +209,10 @@ export async function serveNutritionSensitive(req, res, config) {
 
         const hasAny = Object.keys(values).length > 0;
         if (hasAny) {
-            const z = (k) => (values[k] ?? 0);
             // Widget-consistent derived percentage (falls back when the DHIS2
             // indicator for a card is absent).
-            values.TotalHH = z('households');
-            values.TotalBrgys = z('brgys');
+            values.TotalHH = values.households ?? null;
+            values.TotalBrgys = values.brgys ?? null;
         }
 
         const periodLabel = hasAny ? (period === 'THIS_YEAR' ? String(currentYear) : period) : null;

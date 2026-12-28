@@ -1,11 +1,11 @@
+import { NO_DATA, displayNumber } from '../../utils/dataAvailability';
 import React from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from 'chart.js';
-import { Bar } from 'react-chartjs-2';
+import { Bar } from '../ReportedChart';
 import { useStakeholderAnalytics } from '../../utils/useStakeholderAnalytics';
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
-const displayNumber = value => value == null ? '—' : value.toLocaleString('en-US', { maximumFractionDigits: 2 });
 
 // Focus-area indicators (some are empty on the instance until LGUs report
 // partners in those areas; empty ones are simply not charted).
@@ -29,7 +29,7 @@ const StakeholderPartnershipWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Stakeholder Partnerships</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
@@ -51,7 +51,7 @@ const StakeholderPartnershipWidgets = ({ filters = {}, offlineMode }) => {
         labels: ['Active Development Partners', 'Partners Covering IPs', 'NiE Partners'],
         datasets: [{
             label: 'Count',
-            data: [v.devPartners ?? 0, v.ipPartners ?? 0, v.niemPartners ?? 0],
+            data: [v.devPartners, v.ipPartners, v.niemPartners],
             backgroundColor: ['#ff9800', '#2196f3', '#4caf50'],
             borderRadius: 6
         }]
@@ -87,9 +87,7 @@ const StakeholderPartnershipWidgets = ({ filters = {}, offlineMode }) => {
                 <div className="chart-card">
                     <h4>Partner Focus Areas (LGUs reporting)</h4>
                     <div style={{ height: '250px' }}>
-                        {focusChartData.labels.length > 0
-                            ? <Bar data={focusChartData} options={barOptions} />
-                            : <p style={{ color: '#858796', fontSize: '0.85rem' }}>No focus-area figures reported for this selection.</p>}
+                        <Bar data={focusChartData} options={barOptions} />
                     </div>
                 </div>
             </div>

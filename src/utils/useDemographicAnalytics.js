@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { analyticsState } from './dataAvailability';
 import { CONFIG } from '../config/config';
 
 /**
@@ -49,16 +50,5 @@ export function useDemographicAnalytics(filters, offlineMode) {
         return () => controller.abort();
     }, [url]);
 
-    if (!enabled) return {};
-    if (result?.url !== url) return { message: 'Loading DHIS2 figures…' };
-    if (result.error) return { message: 'DHIS2 is unavailable.' };
-    if (!result.period) return { message: 'No DHIS2 figures for this selection.' };
-
-    const scopeLabel = result.ou?.scope === 'national' ? 'Nationwide' : (result.ou?.name || '');
-    return {
-        values: result.values,
-        period: result.period,
-        ou: result.ou,
-        message: `DHIS2 · ${scopeLabel} · ${result.period}`
-    };
+    return analyticsState(url, result);
 }

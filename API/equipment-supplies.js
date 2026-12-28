@@ -55,6 +55,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -218,22 +219,23 @@ function buildQuery({ baseUrl, agg, dxList, ou, ouMode, period }) {
 
 /** One per-tool slice, keyed by sub-dashboard id. */
 function buildTools(v) {
-    const z = (k) => (v[k] != null ? v[k] : 0);
-    // defective: prefer the explicit defective PIND, else the "Defect -
-    // Number" PIND, else the sum of that tool's defect-reason PINDs
-    // (never total − functional — PINDs count reporting LGUs, not units).
-    const tool = (pfx, total, defPind, defCountPind, reasons) => ({
-        total: z(total),
-        functional: z(pfx + 'Func'),
-        defective: Math.max(z(defPind), z(defCountPind), ...reasons.map(z)),
-        pctFunctional: v[pfx + 'PctFunc'] ?? null,
-        pctDefective: v[pfx + 'PctDef'] ?? null,
-        coverage: v[pfx + 'Coverage'] ?? null,
-        defects: {},
-    });
+    // Defect indicators may overlap; keep the existing maximum across reported
+    // indicators, but never create a zero from the absence of every indicator.
+    const tool = (pfx, total, defPind, defCountPind, reasons) => {
+        const reportedDefects = [defPind, defCountPind, ...reasons]
+            .map(key => v[key]).filter(Number.isFinite);
+        return {
+            total: v[total] ?? null,
+            functional: v[pfx + 'Func'] ?? null,
+            defective: reportedDefects.length ? Math.max(...reportedDefects) : null,
+            pctFunctional: v[pfx + 'PctFunc'] ?? null,
+            pctDefective: v[pfx + 'PctDef'] ?? null,
+            coverage: v[pfx + 'Coverage'] ?? null,
+            defects: {},
+        };
+    };
     const add = (t, field, label) => {
-        const n = z(field);
-        if (n > 0) t.defects[label] = n;
+        if (Number.isFinite(v[field])) t.defects[label] = v[field];
     };
     const out = {};
     const hs = tool('hs', 'eqHangingScales', 'hsDef', null, []);
@@ -342,10 +344,8 @@ export async function serveEquipmentSupplies(req, res, config) {
         const values = {};
         const put = (payload, map) => {
             for (const row of payload.rows || []) {
-                const raw = row[3];
-                if (raw === '' || raw == null) continue;
-                const n = Number(raw);
-                if (!Number.isFinite(n)) continue;
+                const n = numberOrNull(row[3]);
+                if (n == null) continue;
                 const field = map[row[0]];
                 if (field) values[field] = n;
             }

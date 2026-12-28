@@ -1,8 +1,7 @@
+import { NO_DATA, displayNumber, isReported } from '../../utils/dataAvailability';
 import React from 'react';
 import { useSbccAnalytics } from '../../utils/useSbccAnalytics';
 
-const displayNumber = value => value == null ? '—' : Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 });
-const present = value => value != null;
 
 // DHIS2 field keys in display order (matches the ODK widget's sections).
 const CHANNELS = [
@@ -34,7 +33,7 @@ const SBCCWidgets = ({ filters = {}, offlineMode }) => {
             <div className="key-figures-panel">
                 <h3>Social &amp; Behavior Change Communication</h3>
                 <p role="status" style={{ color: '#555', padding: '12px 0' }}>
-                    {analytics.message || 'No DHIS2 figures for this selection.'}
+                    {analytics.message || NO_DATA}
                 </p>
             </div>
         );
@@ -51,8 +50,8 @@ const SBCCWidgets = ({ filters = {}, offlineMode }) => {
         { title: 'Reach/Coverage', value: v.caregiversReach, icon: '📢', color: '#f6c23e', subtext: 'Caregivers reached (4Ps FDS)' },
     ];
 
-    const visibleChannels = CHANNELS.filter(c => present(v[c.key]));
-    const visibleSamples = SAMPLES.filter(s => present(v[s.key]));
+    const visibleChannels = CHANNELS.filter(c => isReported(v[c.key]));
+    const visibleSamples = SAMPLES.filter(s => isReported(v[s.key]));
 
     return (
         <>
@@ -77,7 +76,7 @@ const SBCCWidgets = ({ filters = {}, offlineMode }) => {
                             <span style={badgeStyle}>{displayNumber(v[c.key])} LGUs</span>
                         </div>
                     )) : (
-                        <p style={{ color: '#858796', fontSize: '0.9rem' }}>No channel figures reported for this selection.</p>
+                        <p style={{ color: '#858796', fontSize: '0.9rem' }}>{NO_DATA}</p>
                     )}
                 </div>
 
@@ -86,13 +85,13 @@ const SBCCWidgets = ({ filters = {}, offlineMode }) => {
                     {visibleSamples.length > 0 ? visibleSamples.map(s => (
                         <div key={s.key} style={rowStyle}>
                             <div style={{ display: 'flex', alignItems: 'center' }}>
-                                <span style={{ color: '#1cc88a', marginRight: '8px' }}>✓</span>
+                                {v[s.key] > 0 && <span style={{ color: '#1cc88a', marginRight: '8px' }}>✓</span>}
                                 <span>{s.label}</span>
                             </div>
                             <span style={{ fontWeight: 'bold', color: '#5a5c69' }}>{displayNumber(v[s.key])} LGUs</span>
                         </div>
                     )) : (
-                        <p style={{ color: '#858796', fontSize: '0.9rem' }}>No sample figures reported for this selection.</p>
+                        <p style={{ color: '#858796', fontSize: '0.9rem' }}>{NO_DATA}</p>
                     )}
                 </div>
             </div>

@@ -50,6 +50,7 @@
  */
 
 import { Buffer } from 'node:buffer';
+import { numberOrNull, sumReported } from '../shared/reportedValues.js';
 import { regionOuByCode } from './geo-mapping.js';
 
 const NATIONAL_OU = { id: 'DcGhhRsspFX', name: 'Philippines' };
@@ -184,8 +185,7 @@ function buildQuery({ baseUrl, dxList, ou, ouMode, period }) {
 }
 
 function buildGauges(v) {
-    const z = (k) => (v[k] != null ? v[k] : null);
-    const sum = (fields) => fields.map(z).filter((n) => n != null).reduce((a, b) => a + b, 0);
+    const sum = fields => sumReported(...fields.map(key => v[key]));
     const gauges = {};
     for (const [key, w] of Object.entries(GAUGE_WIRING)) {
         const num = w.num ? sum(w.num) : null;
@@ -277,16 +277,14 @@ export async function serveResultsFramework(req, res, config) {
 
         const values = {};
         for (const row of sumPayload.rows || []) {
-            const raw = row[3];
-            if (raw === '' || raw == null) continue;
-            const n = Number(raw);
-            if (!Number.isFinite(n)) continue;
+            const n = numberOrNull(row[3]);
+            if (n == null) continue;
             const field = SUM_FIELDS[row[0]];
             if (field) values[field] = n;
         }
 
         values.gauges = buildGauges(values);
-        const hasAny = Object.values(values.gauges).some((g) => g.value != null || g.numerator != null);
+        const hasAny = Object.values(values.gauges).some((g) => g.numerator != null || g.denominator != null);
 
         const periodLabel = hasAny ? (period === 'THIS_YEAR' ? String(currentYear) : period) : null;
         return send(200, { source: 'dhis2', period: periodLabel, ou, values });
