@@ -13,7 +13,10 @@ const pctOf = (indicator, num, den) => indicator ?? sharePercent(num, den);
 const ServiceDeliveryWidgets = ({ filters = {}, offlineMode }) => {
     const [activeTab, setActiveTab] = useState('maternal');
     const analytics = useServiceDeliveryAnalytics(filters, offlineMode);
+    return <ServiceDeliveryView analytics={analytics} year={filters.year} activeTab={activeTab} onTabChange={setActiveTab} />;
+};
 
+export const ServiceDeliveryView = ({ analytics, year, activeTab, onTabChange }) => {
     // DHIS2-only rendering: when figures are unavailable the whole dashboard
     // shows its empty state (no ODK fallback on this page).
     if (!analytics.values) {
@@ -62,12 +65,12 @@ const ServiceDeliveryWidgets = ({ filters = {}, offlineMode }) => {
     return (
         <>
             <div className="key-figures-panel">
-                <h3>Service Delivery Indicators</h3>
+                <h3>Service Delivery Indicators · {analytics.ou.name} · {year ? 'Reporting year' : 'Latest reported year'}: {analytics.period}</h3>
 
                 <div className="tabs" style={{ display: 'flex', borderBottom: '2px solid #eee', marginBottom: '1.5rem' }}>
-                    <TabButton active={activeTab === 'maternal'} onClick={() => setActiveTab('maternal')}>Maternal Services</TabButton>
-                    <TabButton active={activeTab === 'infant'} onClick={() => setActiveTab('infant')}>Infant & Child Services</TabButton>
-                    <TabButton active={activeTab === 'pimam'} onClick={() => setActiveTab('pimam')}>PIMAM</TabButton>
+                    <TabButton active={activeTab === 'maternal'} onClick={() => onTabChange('maternal')}>Maternal Services</TabButton>
+                    <TabButton active={activeTab === 'infant'} onClick={() => onTabChange('infant')}>Infant & Child Services</TabButton>
+                    <TabButton active={activeTab === 'pimam'} onClick={() => onTabChange('pimam')}>PIMAM</TabButton>
                 </div>
 
                 {activeTab === 'maternal' && (
@@ -81,9 +84,9 @@ const ServiceDeliveryWidgets = ({ filters = {}, offlineMode }) => {
 
                         <div className="progress-section" style={{ marginTop: '1.5rem' }}>
                             <h4 style={{ fontSize: '1rem', marginBottom: '1rem', color: '#2d3436' }}>Maternal Supplementation</h4>
-                            <ProgressItem label="IFA Complete (Pregnant Women)" value={s.ifaComplete} max={maxMaternal} type="maternal" />
-                            <ProgressItem label="MMS Complete" value={s.mmsComplete} max={maxMaternal} type="maternal" />
-                            <ProgressItem label="Calcium Complete" value={s.calciumComplete} max={maxMaternal} type="maternal" />
+                            <ProgressItem label="Iron and folic acid (pregnant women)" value={s.ifaComplete} max={maxMaternal} type="maternal" />
+                            <ProgressItem label="Multiple micronutrient supplements (pregnant women)" value={s.mmsComplete} max={maxMaternal} type="maternal" />
+                            <ProgressItem label="Calcium (pregnant women)" value={s.calciumComplete} max={maxMaternal} type="maternal" />
                         </div>
 
                         <div className="charts-section">
@@ -102,9 +105,9 @@ const ServiceDeliveryWidgets = ({ filters = {}, offlineMode }) => {
                 {activeTab === 'infant' && (
                     <div className="tab-content active">
                         <div className="service-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-                            <ServiceCard label="Early Initiation of Breastfeeding" value={s.earlyBF} type="infant" percentage={pctOf(s.pctEarlyBf, s.earlyBF, s.pop06m)} />
-                            <ServiceCard label="Exclusive Breastfeeding (6 months)" value={s.exclusiveBF} type="infant" percentage={pctOf(s.pctEbf, s.exclusiveBF, s.pop06m)} />
-                            <ServiceCard label="Continued Breastfeeding (1 year)" value={s.continued1yr} type="infant" percentage={pctOf(s.pctContFeeding, s.continued1yr, s.pop6_23)} />
+                            <ServiceCard label="Breastfeeding initiation" value={s.earlyBF} type="infant" percentage={s.pctEarlyBf} />
+                            <ServiceCard label="Exclusive Breastfeeding (6 months)" value={s.exclusiveBF} type="infant" percentage={s.pctEbf} />
+                            <ServiceCard label="Complementary feeding with breastfeeding from 6 months" value={s.continued1yr} type="infant" percentage={s.pctContFeeding} />
                         </div>
 
                         <div className="progress-section" style={{ marginTop: '1.5rem' }}>
@@ -120,9 +123,9 @@ const ServiceDeliveryWidgets = ({ filters = {}, offlineMode }) => {
                 {activeTab === 'pimam' && (
                     <div className="tab-content active">
                         <div className="service-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
-                            <ServiceCard label="SAM Admissions" value={s.samCases} desc="Severe Acute Malnutrition" type="pimam" percentage={pctOf(s.pctSamAdm, s.samAdm, s.samCases)} />
+                            <ServiceCard label="SAM Admissions" value={s.samAdm} desc="Severe Acute Malnutrition" type="pimam" percentage={pctOf(s.pctSamAdm, s.samAdm, s.samCases)} />
                             <ServiceCard label="SAM Cured" value={s.samCured} type="pimam" percentage={pctOf(s.pctSamCured, s.samCured, s.samAdm)} />
-                            <ServiceCard label="MAM Admissions" value={s.mamCases} desc="Moderate Acute Malnutrition" type="pimam" percentage={pctOf(s.pctMamAdm, s.mamAdm, s.mamCases)} />
+                            <ServiceCard label="MAM Admissions" value={s.mamAdm} desc="Moderate Acute Malnutrition" type="pimam" percentage={pctOf(s.pctMamAdm, s.mamAdm, s.mamCases)} />
                             <ServiceCard label="MAM Cured" value={s.mamCured} type="pimam" percentage={pctOf(s.pctMamCured, s.mamCured, s.mamAdm)} />
                         </div>
 
