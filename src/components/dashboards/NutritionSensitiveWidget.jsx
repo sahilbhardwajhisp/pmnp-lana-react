@@ -1,15 +1,13 @@
-import { NO_DATA, displayNumber, displayPercent, sharePercent } from '../../utils/dataAvailability';
+import { NO_DATA, displayNumber, displayPercent } from '../../utils/dataAvailability';
 import React from 'react';
 import { useNutritionSensitiveAnalytics } from '../../utils/useNutritionSensitiveAnalytics';
 
-// Percent from a DHIS2 indicator, else a widget-consistent share of the total.
-const pctOf = (indicator, num, total) => {
-    if (indicator != null) return indicator;
-    return sharePercent(num, total);
-};
-
 const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
     const analytics = useNutritionSensitiveAnalytics(filters, offlineMode);
+    return <NutritionSensitiveView analytics={analytics} year={filters.year} />;
+};
+
+export const NutritionSensitiveView = ({ analytics, year }) => {
 
     // DHIS2-only rendering: when figures are unavailable the whole dashboard
     // shows its empty state (no ODK fallback on this page).
@@ -25,14 +23,12 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
     }
 
     const v = analytics.values;
-    const TotalHH = v.TotalHH;
-    const TotalBrgys = v.TotalBrgys;
 
     return (
         <div className="main-content">
             <div className="welcome-banner" style={{ marginBottom: '1.5rem', borderRadius: '8px' }}>
-                <h2>Overview of Nutrition-Sensitive Services
-</h2>
+                <h2>Overview of Nutrition-Sensitive Services</h2>
+                <p>{analytics.ou.name} · {year ? 'Reporting year' : 'Latest reported year'}: {analytics.period}</p>
             </div>
 
             <div className="charts-grid" style={{ gridTemplateColumns: '1fr' }}>
@@ -40,24 +36,24 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
                 <div className="chart-card">
                     <h4 style={{ borderBottom: '2px solid var(--success)', paddingBottom: '0.5rem' }}>Water, Sanitation, and Hygiene (WASH) &amp; Environmental Health</h4>
                     <div className="service-grid" style={{ marginTop: '1rem', gridTemplateColumns: 'repeat(3, 1fr)' }}>
-                        <ServiceCard label="HH with access to basic safe water supply" value={v.wash_safe_water} type="infant" percentage={pctOf(v.pctWaterSupply, v.wash_safe_water, TotalHH)} />
-                        <ServiceCard label="HH with managed sanitation services" value={v.wash_sanitation_mgt} type="infant" percentage={pctOf(v.pctSanitation, v.wash_sanitation_mgt, TotalHH)} />
-                        <ServiceCard label="HH with safe drinking water" value={v.wash_safe_drinking} type="infant" percentage={pctOf(v.pctSafeDrinking, v.wash_safe_drinking, TotalHH)} />
+                        <ServiceCard label="Households with a safe water supply" value={v.wash_safe_water} type="infant" percentage={v.pctWaterSupply} />
+                        <ServiceCard label="Households with safely managed sanitation" value={v.wash_sanitation_mgt} type="infant" percentage={v.pctSanitation} />
+                        <ServiceCard label="Households with safely managed drinking water" value={v.wash_safe_drinking} type="infant" percentage={v.pctSafeDrinking} />
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
-                        <ServiceCard label="Zero Open Defecation (ZOD) Barangays" value={v.wash_zod_barangays} type="infant" percentage={pctOf(v.pctZodBrgy, v.wash_zod_barangays, TotalBrgys)} />
+                        <ServiceCard label="Zero Open Defecation (ZOD) Barangays" value={v.wash_zod_barangays} type="infant" percentage={v.pctZodBrgy} />
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
-                        <CountGroupCard title="Water Source Levels" total={TotalHH} items={[
+                        <CountGroupCard title="Households by water source level" items={[
                             { label: 'Level 1 (Point Source)', val: v.wash_safe_water_l1, pct: v.pctL1 },
                             { label: 'Level 2 (Communal Faucet System)', val: v.wash_safe_water_l2, pct: v.pctL2 },
                             { label: 'Level 3 (Waterworks System)', val: v.wash_safe_water_l3, pct: v.pctL3 }
                         ]} />
-                        <CountGroupCard title="Sanitation Types" total={TotalHH} items={[
-                            { label: 'Septic Tanks', val: v.wash_bs_flush_septic, pct: v.pctSeptic },
-                            { label: 'Sewer System', val: v.wash_bs_flush_sewer, pct: v.pctSewer },
-                            { label: 'Ventilated Improved Pit Latrines', val: v.wash_bs_vip, pct: v.pctVip }
+                        <CountGroupCard title="Households by sanitation type" items={[
+                            { label: 'Flush toilet with septic tank', val: v.wash_bs_flush_septic, pct: v.pctSeptic },
+                            { label: 'Flush toilet connected to sewer', val: v.wash_bs_flush_sewer, pct: v.pctSewer },
+                            { label: 'Ventilated improved pit latrine', val: v.wash_bs_vip, pct: v.pctVip }
                         ]} />
                     </div>
                 </div>
@@ -66,21 +62,21 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
                 <div className="chart-card">
                     <h4 style={{ borderBottom: '2px solid var(--orange-header)', paddingBottom: '0.5rem' }}>Social Protection (ECCD &amp; 4Ps)</h4>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginTop: '1rem' }}>
-                        <CountGroupCard title="ECCD Enrollment" total={v.eccd_enrolled_total} items={[
-                            { label: 'Total Enrolled', val: v.eccd_enrolled_total, pct: v.pctEccEnroll },
+                        <CountGroupCard title="ECCD Enrollment" items={[
+                            { label: 'Total enrolled (ages 2 to <5)', val: v.eccd_enrolled_total, pct: v.pctEccEnroll },
                             { label: 'Ages 2 to <4', val: v.eccd_2_4y, pct: v.pctEcc2to4 },
                             { label: 'Ages 4 to <5', val: v.eccd_4_5y, pct: v.pctEcc4to5 },
                             { label: 'Ages 3 to <5', val: v.eccd_3_5y, pct: v.pctEcc3to5 }
                         ]} />
                         <CountGroupCard title="Program Reach" items={[
-                            { label: 'Daycare Centers', val: v.eccd_daycare_brgy },
-                            { label: '4Ps Mother with child', val: v.ffg_4ps_female },
-                            { label: '4Ps Children', val: v.fcu_4ps_children }
+                            { label: 'Barangays with day care centers', val: v.eccd_daycare_brgy },
+                            { label: '4Ps female grantees with children under 5', val: v.ffg_4ps_female },
+                            { label: '4Ps children under 5', val: v.fcu_4ps_children }
                         ]} />
                         <CountGroupCard title="Infrastructure & Personnel" items={[
-                            { label: 'Improved Facilities', val: v.eccd_improved },
-                            { label: 'Child Dev. Workers', val: v.eccd_CDW },
-                            { label: '4Ps IP Households', val: v.hhip4pspop_fhis }
+                            { label: 'Renovated day care centers', val: v.eccd_improved },
+                            { label: 'Barangays with child development workers', val: v.eccd_CDW },
+                            { label: 'Indigenous households in 4Ps', val: v.hhip4pspop_fhis }
                         ]} />
                     </div>
                 </div>
@@ -89,19 +85,19 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
                 <div className="chart-card">
                     <h4 style={{ borderBottom: '2px solid var(--accent-color)', paddingBottom: '0.5rem' }}>Indigenous Peoples Services</h4>
                     <div className="service-grid" style={{ marginTop: '1rem', gridTemplateColumns: 'repeat(2, 1fr)' }}>
-                        <ServiceCard label="Municipal IP Coverage" value={v.pctMunIPCoverage} type="maternal" suffix="%" showPct={false} />
-                        <ServiceCard label="IP HH (PMNP)" value={v.ip_hh_pmnp} type="maternal" percentage={pctOf(v.pctIphhPmnp, v.ip_hh_pmnp, TotalHH)} />
+                        <ServiceCard label="Municipal IP Coverage" value={v.pctMunIPCoverage} type="maternal" format={displayPercent} />
+                        <ServiceCard label="Indigenous households benefiting from PMNP" value={v.ip_hh_pmnp} type="maternal" percentage={v.pctIphhPmnp} />
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(400px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
                         <CountGroupCard title="Health Access" items={[
-                            { label: 'IP ANC Access', val: v.ip_anc },
-                            { label: 'IP PNC Access', val: v.ip_pnc },
-                            { label: 'IP IYCF Access', val: v.ip_iycf }
+                            { label: 'Women with access to antenatal care', val: v.ip_anc },
+                            { label: 'Women with access to postnatal care', val: v.ip_pnc },
+                            { label: 'Households with access to IYCF services', val: v.ip_iycf }
                         ]} />
                         <CountGroupCard title="Other Support" items={[
-                            { label: 'Micronutrient Supp.', val: v.ip_ms },
-                            { label: 'Women in ECCD', val: v.ip_eccdm },
-                            { label: 'Children in ECCD', val: v.ip_eccdc }
+                            { label: 'Households with micronutrient supplementation', val: v.ip_ms },
+                            { label: 'Women with access to ECCD services', val: v.ip_eccdm },
+                            { label: 'Households with access to ECCD services', val: v.ip_eccdc }
                         ]} />
                     </div>
                 </div>
@@ -110,21 +106,22 @@ const NutritionSensitiveWidget = ({ filters = {}, offlineMode }) => {
     );
 };
 
-const ServiceCard = ({ label, value, type, percentage, showPct = true, suffix = '' }) => (
+const ServiceCard = ({ label, value, type, percentage, format = displayNumber }) => (
     <div className={`service-card ${type}`} style={{ padding: '1.25rem', position: 'relative', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-        {showPct && percentage != null && (
+        {percentage != null && (
             <div className="coverage-perc" style={{ position: 'absolute', top: '10px', right: '10px' }}>
                 {displayPercent(percentage)}
             </div>
         )}
         <div className="service-label" style={{ fontSize: '0.75rem', fontWeight: '600', paddingRight: '40px' }}>{label}</div>
         <div className="service-value" style={{ fontSize: '2rem', marginTop: '0.5rem', color: 'var(--primary-dark)' }}>
-            {value == null ? NO_DATA : `${displayNumber(value)}${suffix}`}
+            {format(value)}
         </div>
     </div>
 );
 
-const CountGroupCard = ({ title, items, total }) => (
+// The count report contains no coverage denominators. Only show a rate when DHIS2 reports it.
+const CountGroupCard = ({ title, items }) => (
     <div style={{
         padding: '1rem',
         background: 'var(--bg-light)',
@@ -144,20 +141,14 @@ const CountGroupCard = ({ title, items, total }) => (
         }}>
             {title}
         </h5>
-        {items.map(i => {
-            const numericVal = i.val;
-            let perc = null;
-            if (i.pct != null) perc = i.pct;
-            else perc = sharePercent(numericVal, total);
-            return (
-                <div key={i.label} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.85rem' }}>
-                    <span style={{ color: 'var(--text-dark)' }}>{i.label}</span>
-                    <span style={{ fontWeight: '700', color: 'var(--primary-dark)' }}>
-                        {displayNumber(numericVal)}{perc != null && perc !== 100 ? ` (${displayPercent(perc)})` : ''}
-                    </span>
-                </div>
-            );
-        })}
+        {items.map(({ label, val, pct }) => (
+            <div key={label} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '0.85rem' }}>
+                <span style={{ color: 'var(--text-dark)' }}>{label}</span>
+                <span style={{ fontWeight: '700', color: 'var(--primary-dark)' }}>
+                    {displayNumber(val)}{pct != null ? ` (${displayPercent(pct)})` : ''}
+                </span>
+            </div>
+        ))}
     </div>
 );
 

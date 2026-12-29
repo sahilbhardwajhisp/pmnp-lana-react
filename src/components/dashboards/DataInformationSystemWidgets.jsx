@@ -25,9 +25,8 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
 
     const v = analytics.values;
     // With only one inventory category reported, its share is unknown, not 100%.
-    const totalPCs = v.pcWithNet != null && v.pcWithoutNet != null ? v.pcWithNet + v.pcWithoutNet : null;
-    const withNetPct = v.pctPcWithInternet ?? sharePercent(v.pcWithNet, totalPCs);
-    const withoutNetPct = v.pctPcWithoutInternet ?? sharePercent(v.pcWithoutNet, totalPCs);
+    const withNetPct = sharePercent(v.pcWithNet, v.totalPCs);
+    const withoutNetPct = sharePercent(v.pcWithoutNet, v.totalPCs);
 
     const systems = [
         { label: 'FHSIS', yes: v.fhsisYes, responding: v.fhsisRespondingLguCount },
@@ -57,10 +56,9 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
     return (
         <>
             <div className="key-figures-panel">
-                <h3>IT Infrastructure Checklist
-</h3>
+                <h3>IT Infrastructure Checklist</h3>
                 <p style={{ fontSize: '0.85rem', color: '#858796', marginBottom: '1.5rem' }}>
-                    Inventory Summary of Data Information Systems
+                    Inventory Summary of Data Information Systems · {analytics.ou.name} · {filters.year ? 'Reporting year' : 'Latest reported year'}: {analytics.period}
                 </p>
                 <div className="coverage-section">
                     <div className="coverage-grid">
@@ -76,8 +74,7 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
                         </div>
                         <div className="coverage-item">
                             <div className="coverage-label">Licensed Office Software</div>
-                            <div className="coverage-value">{displayNumber(v.licensedSoftwareLguCount)}</div>
-                            {(v.pctPcLicensedSoftware) != null && <div className="coverage-perc">{displayPercent(v.pctPcLicensedSoftware)}</div>}
+                            <div className="coverage-value" title="Number of Yes responses, not number of licenses">{displayNumber(v.licensedOfficeSoftware)}</div>
                         </div>
                     </div>
                     <div className="coverage-grid" style={{ marginTop: '.5rem' }}>
@@ -92,7 +89,6 @@ const DataInformationSystemWidgets = ({ filters = {}, offlineMode }) => {
                         <div className="coverage-item">
                             <div className="coverage-label">Printers</div>
                             <div className="coverage-value">{displayNumber(v.printers)}</div>
-                            {(v.pctPcWithPrinters) != null && <div className="coverage-perc">{displayPercent(v.pctPcWithPrinters)}</div>}
                         </div>
                     </div>
                 </div>

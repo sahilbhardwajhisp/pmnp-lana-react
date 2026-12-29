@@ -68,8 +68,11 @@ function fixture(t, handler) {
         await handler({ method: 'GET', url }, res, {
             DHIS2_BASE_URL: 'https://fixture.invalid/api', DHIS2_USERNAME: 'fixture', DHIS2_PASSWORD: 'fixture',
             DHIS2_DEMOGRAPHICS_BASE_URL: 'https://fixture.invalid/app/api',
+            DHIS2_DATA_INFORMATION_SYSTEM_BASE_URL: 'https://fixture.invalid/app/api',
             DHIS2_LEADERSHIP_GOVERNANCE_BASE_URL: 'https://fixture.invalid/app/api',
+            DHIS2_NUTRITION_SENSITIVE_BASE_URL: 'https://fixture.invalid/api',
             DHIS2_NUTRITION_STATUS_BASE_URL: 'https://fixture.invalid/app/api',
+            DHIS2_SERVICE_DELIVERY_BASE_URL: 'https://fixture.invalid/api',
         });
         assert.equal(res.status, 200);
         return res.body;
