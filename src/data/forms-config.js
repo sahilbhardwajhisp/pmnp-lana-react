@@ -283,12 +283,9 @@ export const FORMS_CONFIG = {
         number: 17,
         id: 'results_framework',
         name: 'Results Framework',
-        // We leave these empty as they aren't used for GSheet modules
         endpoint: '',
         backupPath: '',
-        // Custom flag to trigger GSheet logic in GenericDashboard
-        isGSheet: true, 
-        description: 'Real-time Results Framework sourced from Google Sheets',
+        description: 'Results Framework indicators reported through DHIS2',
         htmlFile: 'results-framework.html'
     }
     

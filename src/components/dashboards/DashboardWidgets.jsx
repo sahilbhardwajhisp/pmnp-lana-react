@@ -1,7 +1,6 @@
 import React from 'react';
 import NutritionWidgets from './NutritionWidgets';
 import DemographicWidgets from './DemographicWidgets';
-import StatsGrid from '../StatsGrid';
 
 // Service Delivery & Sub-Widgets
 import ServiceDeliveryWidgets from './ServiceDeliveryWidgets';
@@ -18,12 +17,12 @@ import StakeholderPartnershipWidgets from './StakeholderPartnershipWidgets';
 import AssessmentToolWidgets from './AssessmentToolWidgets';
 import ResultsFramework from './ResultsFramework';
 
-const DashboardWidgets = ({ config, data, stats, filters, offlineMode, actionsTarget }) => {
+const DashboardWidgets = ({ config, filters, offlineMode, actionsTarget }) => {
     switch (config.id) {
         case 'nutrition_status':
             return <NutritionWidgets filters={filters} offlineMode={offlineMode} />;
         case 'demographic_socioeconomic':
-            return <DemographicWidgets data={data} filters={filters} offlineMode={offlineMode} actionsTarget={actionsTarget} />;
+            return <DemographicWidgets filters={filters} offlineMode={offlineMode} actionsTarget={actionsTarget} />;
         
         // --- Service Delivery Section ---
         case 'service_delivery':
@@ -64,11 +63,7 @@ const DashboardWidgets = ({ config, data, stats, filters, offlineMode, actionsTa
             return (
                 <div className="key-figures-panel">
                     <h3>Key Figures</h3>
-                    <StatsGrid
-                        total={stats.total}
-                        municipalitiesCount={stats.municipalitiesCount}
-                        lastUpdated={stats.lastUpdated}
-                    />
+                    <p role="status">No dashboard is configured for this form.</p>
                 </div>
             );
     }
