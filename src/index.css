@@ -158,6 +158,23 @@ a {
     box-shadow: 0 0 0 3px rgba(30, 111, 92, 0.1);
 }
 
+.filter-action-slot {
+    align-self: flex-end;
+}
+
+.filter-input.csv-export {
+    min-width: 0;
+    padding-inline: 0.85rem;
+    border-color: var(--primary-dark);
+    background: var(--primary-color);
+    color: white;
+    font-weight: 600;
+}
+
+.csv-export:hover:not(:disabled) { background: var(--primary-dark); }
+.csv-export:focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
+.csv-export:disabled { background: #eee; color: #555; border-color: #ccc; cursor: not-allowed; }
+
 /* Welcome Banner */
 .welcome-banner {
     background:#ffd200 100%;

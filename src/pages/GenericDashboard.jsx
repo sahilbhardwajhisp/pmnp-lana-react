@@ -345,6 +345,9 @@ const normalize235Data = (sheetData) => {
         year: '',
         quarter: ''
     });
+    // A widget can put an action beside the filters without fetching its figures twice.
+    const [actionsTarget, setActionsTarget] = useState(null);
+    const hasCsvExport = config.id === 'demographic_socioeconomic';
     // The analytics widgets expect '01' for official data; it is not a user preference.
     const filters = useMemo(() => ({ ...filterValues, real_training: '01' }), [filterValues]);
 
@@ -555,7 +558,8 @@ const normalize235Data = (sheetData) => {
 
     return (
         <Layout footerContent={<Pagination currentFormId={config.id} />}>
-            <Filters onFilterChange={setFilterValues} currentModule={config.id} />
+            <Filters onFilterChange={setFilterValues} currentModule={config.id}
+                actionsRef={hasCsvExport ? setActionsTarget : undefined} />
 
             <div className="welcome-banner" style={{ display: 'flex', alignItems: 'center', minHeight: '3rem', textAlign: 'start' }}>
                 <h2>{config.name}</h2>
@@ -568,7 +572,7 @@ const normalize235Data = (sheetData) => {
                         <div className="content-grid">
                             <Sidebar />
                             <div className="dashboard-main">
-                                <DashboardWidgets config={config} data={filteredData} stats={stats} filters={filters} />
+                                <DashboardWidgets config={config} data={filteredData} stats={stats} filters={filters} actionsTarget={actionsTarget} />
                             </div>
                         </div>
                         

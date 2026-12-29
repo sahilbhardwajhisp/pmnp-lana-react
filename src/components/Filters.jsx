@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { GEO_DATA } from '../data/geo-data';
 
-const Filters = ({ onFilterChange, currentModule }) => {
+const Filters = ({ onFilterChange, currentModule, actionsRef }) => {
     const [regionCode, setRegionCode] = useState('');
     const [provinceCode, setProvinceCode] = useState('');
     const [municipalityCode, setMunicipalityCode] = useState('');
@@ -179,6 +179,7 @@ const Filters = ({ onFilterChange, currentModule }) => {
                 >
                     Clear Filters
                 </button>
+                {actionsRef && <span className="filter-action-slot" ref={actionsRef} />}
             </div>
         </nav>
     );

@@ -18,12 +18,12 @@ import StakeholderPartnershipWidgets from './StakeholderPartnershipWidgets';
 import AssessmentToolWidgets from './AssessmentToolWidgets';
 import ResultsFramework from './ResultsFramework';
 
-const DashboardWidgets = ({ config, data, stats, filters, offlineMode }) => {
+const DashboardWidgets = ({ config, data, stats, filters, offlineMode, actionsTarget }) => {
     switch (config.id) {
         case 'nutrition_status':
             return <NutritionWidgets filters={filters} offlineMode={offlineMode} />;
         case 'demographic_socioeconomic':
-            return <DemographicWidgets data={data} filters={filters} offlineMode={offlineMode} />;
+            return <DemographicWidgets data={data} filters={filters} offlineMode={offlineMode} actionsTarget={actionsTarget} />;
         
         // --- Service Delivery Section ---
         case 'service_delivery':
